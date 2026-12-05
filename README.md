@@ -25,11 +25,10 @@ Azure services:
 
 Four chains, following the step numbers in the diagram:
 
-- **Customer:** (1) store-front sends `POST /order` to order-service → (2) order-service stamps `orderDate` and sends the order to the Service Bus queue `orders` over AMQP.
-- **Employee:** store-admin calls `GET /order/fetch` on makeline-service, which (3) receives the waiting orders from the queue over AMQP → (4) writes them to Cosmos DB with `CreateItem`, status Pending → (5) returns the pending orders to store-admin as the order list → (6) the employee completes an order and store-admin sends `PUT /order` → (7) makeline-service writes the status Complete with `PatchItem`.
+- **Customer:** store-front shows the products from product-service with `GET /products` → (1) store-front sends `POST /order` to order-service → (2) order-service stamps `orderDate` and sends the order to the Service Bus queue `orders` over AMQP.
+- **Employee:** store-admin calls `GET /order/fetch` on makeline-service, which (3) receives the waiting orders from the queue over AMQP → (4) writes them to Cosmos DB with `CreateItem`, status Pending → (5) returns the pending orders to store-admin as the order list → (6) the employee completes an order and store-admin sends `PUT /order` → (7) makeline-service writes the status Complete with `PatchItem`. The employee also manages products: store-admin sends `POST` or `PUT /product` to product-service, and for AI product text sends `POST /ai/generate` to product-service, which sends `POST /generate` to ai-service, which calls `POST /chat/completions` on the OpenAI API.
 - **Store manager:** (8) the orders are exported from Cosmos DB to Data Explorer with `.set-or-replace` → (9) the manager runs the revenue KQL query in Data Explorer.
 - **Developer:** (10) `git push` starts GitHub Actions, which builds and tests the image → (11) the pipeline runs `docker push` to Docker Hub → (12) the pipeline runs `kubectl set image` on AKS → (13) AKS pulls the new image from Docker Hub.
-- **Catalogue (no step numbers):** store-front reads the products with `GET /products` → the employee adds or edits products in store-admin with `POST` or `PUT /product` → for AI product text, store-admin sends `POST /ai/generate` to product-service, which sends `POST /generate` to ai-service, which calls `POST /chat/completions` on the OpenAI API. product-service keeps the products in memory, so a restart brings back the nine starting products.
 
 Configuration:
 
