@@ -1,9 +1,7 @@
-# A Cloud-Native Store for Best Buy
+# CST8915 Final Project: A Cloud-Native Store for Best Buy
 
 | Item | Detail |
 |---|---|
-| Course | CST8915 Full-stack Cloud-native Development |
-| Project | Final Project |
 | Student | Peng Wang |
 | Student number | 041107730 |
 
