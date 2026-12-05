@@ -25,10 +25,25 @@ Azure services:
 
 Four chains, following the step numbers in the diagram:
 
-- **Customer:** store-front loads the products → (1) store-front sends the order to order-service → (2) order-service puts it on the queue `orders`.
-- **Employee:** (3) makeline-service takes the orders from the queue → (4) saves them in Cosmos DB as Pending → (5) shows them in store-admin → (6) the employee completes an order → (7) makeline-service saves it as Complete. The employee also edits products and gets AI product text through product-service and ai-service.
-- **Store manager:** (8) the orders are copied from Cosmos DB to Data Explorer → (9) the manager runs the revenue query.
-- **Developer:** (10) `git push` starts GitHub Actions → (11) the image goes to Docker Hub → (12) the pipeline updates AKS → (13) AKS pulls the new image.
+- **Customer**
+  - store-front → product-service: `GET /products`, the product list
+  - (1) store-front → order-service: `POST /order`
+  - (2) order-service → Service Bus queue `orders`: AMQP send
+- **Employee**
+  - (3) Service Bus → makeline-service: AMQP receive
+  - (4) makeline-service → Cosmos DB: `CreateItem`, status Pending
+  - (5) makeline-service → store-admin: `GET /order/fetch`, the order list
+  - (6) store-admin → makeline-service: `PUT /order`, the employee completes an order
+  - (7) makeline-service → Cosmos DB: `PatchItem`, status Complete
+  - store-admin → product-service: `POST`, `PUT /product` and `POST /ai/generate`; product-service → ai-service → OpenAI API for AI product text
+- **Store manager**
+  - (8) Cosmos DB → Data Explorer: `.set-or-replace`
+  - (9) Data Explorer → store manager: the revenue KQL query
+- **Developer**
+  - (10) developer → GitHub Actions: `git push`, then build and test
+  - (11) GitHub Actions → Docker Hub: `docker push`
+  - (12) GitHub Actions → AKS: `kubectl set image`
+  - (13) Docker Hub → AKS: image pull
 
 Configuration:
 
