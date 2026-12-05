@@ -31,10 +31,12 @@ def frame(t):
 
 
 def num(n, label):
-    circle = ("<span style='display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;"
-              f"background:#107C10;color:#FFFFFF;font-weight:bold;text-align:center;'>{n}</span>")
+    circles = "&nbsp;".join(
+        "<span style='display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;"
+        f"background:#107C10;color:#FFFFFF;font-weight:bold;text-align:center;'>{k}</span>"
+        for k in (n if isinstance(n, tuple) else (n,)))
     return (f"<span style='display:inline-flex;flex-direction:column;align-items:center;'>"
-            f"<span style='height:26px;'>{circle}</span>{frame(label)}"
+            f"<span style='height:26px;'>{circles}</span>{frame(label)}"
             f"<span style='display:inline-block;height:26px;'></span></span>")
 
 
@@ -106,25 +108,26 @@ edge(vcust, order, exit=(0.5, 1), entry=(0.5, 0))
 edge(product, front, exit=(0, 0.5), entry=(1, 0.85), points=[(555, 455), (555, 362)])
 edge(order, sb, num(2, "send"), exit=(1, 0.5), entry=(0, 0.5), at=0.3)
 edge(sb, make, num(3, "receive"), exit=(0.5, 1), entry=(1, 0.15), points=[(1032, 420), (905, 420), (905, 547)], at=0.15)
-edge(make, cosmos, num(4, "save"), exit=(1, 0.7), entry=(0, 0.66), at=0.3)
-edge(admin, make, num(5, "fulfil"), exit=(1, 0.5), entry=(0, 0.5))
+edge(make, cosmos, num((4, 7), "write"), exit=(1, 0.7), entry=(0, 0.66), at=0.3)
+edge(admin, make, num(6, "complete"), exit=(1, 0.5), entry=(0, 0.5))
+edge(make, admin, num(5, "order list"), exit=(0.2, 1), entry=(0.8, 1), points=[(674, 648), (436, 648)])
 edge(vwork, make, exit=(0.5, 0), entry=(0.5, 1))
 edge(ai, admin, exit=(0.5, 0), entry=(0.5, 1))
 edge(openai, ai, exit=(1, 0.5), entry=(0, 0.5))
-edge(cosmos, adx, num(6, "export"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
-edge(manager, adx, num(7, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
+edge(cosmos, adx, num(8, "export"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
+edge(manager, adx, num(9, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
 
 # Delivery flow
-edge(dev, gha, num(8, "git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, hub, num(9, "push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, num(10, "kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
-edge(hub, aks, num(11, "pull image"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
+edge(dev, gha, num(10, "git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, hub, num(11, "push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, aks, num(12, "kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
+edge(hub, aks, num(13, "pull image"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
-legend_line(110, 957, "steps 1 to 7: customer, employee and manager")
-legend_line(560, 957, "steps 8 to 11: developer (build and deploy)", color=CICD, w=380)
-text("Arrows point the way the data moves.", 980, 945, 330, 24, size=13, align="left")
+legend_line(110, 957, "steps 1 to 9: customer, employee and store manager", w=420)
+legend_line(620, 957, "steps 10 to 13: developer (build and deploy)", color=CICD, w=380)
+text("Arrows point the way the data moves.", 1040, 945, 330, 24, size=13, align="left")
 
 L.save("architecture", W, H)
 shutil.move(os.path.join(DOCS, "figures", "architecture.png"), os.path.join(DOCS, "architecture.png"))
