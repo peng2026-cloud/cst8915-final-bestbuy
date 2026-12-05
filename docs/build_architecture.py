@@ -71,9 +71,9 @@ def pod(name, x, y):
 W, H = 1330, 975
 
 # Top row: delivery (outside Azure)
-dev = icon("identity/Users", "<b>Developer</b>", 70, 20, lh=24)
-gha = add("GitHub Actions", EXT, 330, 27, 170, 50)
-hub = add("Docker Hub", EXT, 680, 27, 170, 50)
+dev = icon("identity/Users", "<b>Developer</b>", 70, -40, lh=24)
+gha = add("GitHub Actions", EXT, 330, -33, 170, 50)
+hub = add("Docker Hub", EXT, 720, -33, 170, 50)
 
 # Azure and the AKS cluster
 group_azure = add("Microsoft Azure", AZURE, 230, 170, 1060, 760)
@@ -117,8 +117,8 @@ edge(manager, adx, num(7, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
 # Delivery flow
 edge(dev, gha, frame("git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
 edge(gha, hub, frame("push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.25)
-edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((765 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.25)
+edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
+edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
