@@ -1,5 +1,7 @@
 # CST8915 Final Project: A Cloud-Native Store for Best Buy
 
+## 1. Overview
+
 Who uses the store:
 
 - Customers order electronics in the store front.
@@ -13,11 +15,11 @@ Azure services:
 - Azure Cosmos DB keeps the orders and their status.
 - Azure Data Explorer answers the sales question.
 
-## 1. Manager pitch
+## 2. Manager pitch
 
 - YouTube: *link to be added*
 
-## 2. Architecture diagram
+## 3. Architecture diagram
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
 
@@ -35,9 +37,9 @@ Configuration:
 
 - The ConfigMap `bestbuy-config` holds the endpoints and names; the Secret `bestbuy-secrets` holds the Service Bus and Cosmos DB keys.
 
-## 3. Design and pricing rationale
+## 4. Design and pricing rationale
 
-### 3.1 Azure service choices
+### 4.1 Azure service choices
 
 | # | Requirement | Technology | Why | Trade-off considered | Sizing | Source |
 |---|---|---|---|---|---|---|
@@ -46,7 +48,7 @@ Configuration:
 | 3 | Keep orders and their status | Azure Cosmos DB for NoSQL, 400 RU/s provisioned on the container, free tier on | With free tier on, "you get the first 1000 RU/s and 25 GB of storage in the account for free", so the prototype database costs nothing. | Serverless suits "intermittent or unpredictable traffic", which fits a store with about 14 orders an hour, but "free tier is currently not available for serverless accounts". Provisioned also gives the store "predictable performance" during sales peaks. | 400 RU/s, 1 GB | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, note](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=Free%20tier%20is%20currently%20not%20available%20for%20serverless%20accounts); [Microsoft, 2026e, “Detailed comparison” section, table](https://learn.microsoft.com/en-us/azure/cosmos-db/throughput-serverless#:~:text=Workloads%20with%20intermittent%20or%20unpredictable%20traffic) |
 | 4 | Answer the manager's question | Azure Data Explorer, free cluster | The free cluster needs no subscription, and Microsoft grants its use "at no charge for commercial or non-commercial use for a period of one year". Its storage of about 100 GB is far more than the store needs: the 182 order lines take about 16 KB. | Free clusters "are excluded from all service level agreements". A paid Dev(No SLA) cluster costs 374.12 CAD per month; that money is better spent once Best Buy needs the data in its own subscription. | 182 rows today | [Microsoft, 2026g, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use); [Microsoft, 2026g, “Specifications” section, table](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=Storage%20%28uncompressed%29); [Microsoft, 2026g, “Disclaimer” section, para. 2](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=are%20excluded%20from%20all%20service%20level%20agreements) |
 
-### 3.2 Monthly cost at 10,000 orders per month
+### 4.2 Monthly cost at 10,000 orders per month
 
 Region and prices:
 
@@ -89,7 +91,7 @@ Recommendation for a pilot:
 - Take the table total with options 1, 2 and 3: 548.38 + 104.46 - 37.19 - 180.79 = 434.86 CAD per month.
 - This gives an uptime SLA, and two nodes so that one can be upgraded while the other serves.
 
-## 4. Business analytics
+## 5. Business analytics
 
 Question:
 
@@ -137,9 +139,9 @@ How I know the result is correct:
 - The per-category revenue from Python matches the Kusto result line by line.
 - Revenue uses the price stored with each order, and every order uses the catalog price, so a category's revenue can also be checked by hand: Cameras is one product at 999.99, and 30 units x 999.99 = 29,999.70.
 
-## 5. Deployment instructions
+## 6. Deployment instructions
 
-- In Git Bash, run `export MSYS_NO_PATHCONV=1` first (see section 8).
+- In Git Bash, run `export MSYS_NO_PATHCONV=1` first (see section 9).
 
 1. Create the resource group, the cluster and the two node pools:
 
@@ -195,15 +197,15 @@ How I know the result is correct:
    - Run `analytics/ingest_order_lines.kql` and then `analytics/revenue_by_category.kql` in the Data Explorer web UI.
    - Compare with `python analytics/verify_cosmos.py` (same `COSMOS_KEY`).
 
-### 5.1 Deployment Files
+### 6.1 Deployment Files
 
 | File | Contents | Source |
 |---|---|---|
-| [bestbuy-all-in-one.yaml](Deployment%20Files/bestbuy-all-in-one.yaml) | Deployments and Services for the eight components, images `zhizunbao2019/<component>:final`; order-service and makeline-service read their settings from the ConfigMap and the Secret. | Lab 8 all-in-one manifest, changed (see section 7) |
+| [bestbuy-all-in-one.yaml](Deployment%20Files/bestbuy-all-in-one.yaml) | Deployments and Services for the eight components, images `zhizunbao2019/<component>:final`; order-service and makeline-service read their settings from the ConfigMap and the Secret. | Lab 8 all-in-one manifest, changed (see section 8) |
 | [config-map.yaml](Deployment%20Files/config-map.yaml) | ConfigMap `bestbuy-config`: Service Bus host, port, transport and rule names; Cosmos DB endpoint, database, container and partition key. | new |
 | [secrets.example.yaml](Deployment%20Files/secrets.example.yaml) | Secret `bestbuy-secrets` with placeholders for the two Service Bus keys and the Cosmos DB key, plus the OpenAI key secrets for ai-service. | new; OpenAI secrets from Lab 8 |
 
-## 6. Application components
+## 7. Application components
 
 | # | Component | Role | Source code | Docker Hub image | Successful GitHub Actions run | Source |
 |---|---|---|---|---|---|---|
@@ -223,7 +225,7 @@ Each pipeline ([.github/workflows/ci_cd.yaml](https://github.com/peng2026-cloud/
 - Release it to Docker Hub under the tag `final`.
 - Deploy it with `kubectl set image` and a rollout restart.
 
-## 7. Starter code reused and what I built or changed
+## 8. Starter code reused and what I built or changed
 
 - The eight components are forks of the course's Algonquin Pet Store (On Steroids) repositories `ramymohamed10/<component>-L8`, with the Lab 9 GitHub Actions workflow.
 - The Kubernetes manifest started from the Lab 8 all-in-one manifest.
@@ -239,7 +241,7 @@ Each pipeline ([.github/workflows/ci_cd.yaml](https://github.com/peng2026-cloud/
 | 7 | Deployment Files | Removed the in-cluster MongoDB and RabbitMQ; order-service and makeline-service now use Service Bus and Cosmos DB through the ConfigMap and the Secret; virtual-customer and virtual-worker run at 600 orders per hour. | [Deployment Files](Deployment%20Files) |
 | 8 | New in this repository | Architecture diagram, cost scripts, analytics export, Kusto queries and the Cosmos DB cross-check, and the pipeline settings script. | [docs](docs), [cost](cost), [analytics](analytics), [scripts](scripts) |
 
-## 8. Troubleshooting: orders that disappeared
+## 9. Troubleshooting: orders that disappeared
 
 Challenge:
 
@@ -260,13 +262,13 @@ What the results told me:
 - The fix is to settle each message only after the insert succeeds, and to let failed messages go back to the queue or to its dead-letter queue.
 - I have not changed this yet; it is the first change I would make before real customers use the store.
 
-## 9. Generative AI disclosure
+## 10. Generative AI disclosure
 
 GenAI declaration: As permitted for projects in this course, Claude (Anthropic) was used to:
 
 - explain the steps;
 - run the az and kubectl commands;
-- write and change the component code listed in section 7;
+- write and change the component code listed in section 8;
 - draw the architecture diagram;
 - write the cost and analytics scripts;
 - draft this README.
