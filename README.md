@@ -2,7 +2,18 @@
 
 CST8915 Full-stack Cloud-native Development, Final Project. Peng Wang, 041107730.
 
-Customers order electronics in the store front, employees fulfil the orders in the admin site, and the store manager sees which product category brings in the most revenue. The application runs on Azure Kubernetes Service (AKS) and hands orders from the store to the fulfilment service through Azure Service Bus. Orders and their status are kept in Azure Cosmos DB, and the sales question is answered in Azure Data Explorer.
+Who uses the store:
+
+- Customers order electronics in the store front.
+- Employees fulfil the orders in the admin site.
+- The store manager sees which product category brings in the most revenue.
+
+Azure services:
+
+- Azure Kubernetes Service (AKS) runs the application.
+- Azure Service Bus hands orders from the store to the fulfilment service.
+- Azure Cosmos DB keeps the orders and their status.
+- Azure Data Explorer answers the sales question.
 
 ## 1. Manager pitch
 
