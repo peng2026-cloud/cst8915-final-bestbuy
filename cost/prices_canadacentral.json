@@ -1,0 +1,1611 @@
+{
+ "vm": [
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series Windows",
+   "skuName": "E2a v4",
+   "meterName": "E2a v4/E2as v4",
+   "retailPrice": 0.3292,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series",
+   "skuName": "E2a v4 Spot",
+   "meterName": "E2a v4/E2as v4 Spot",
+   "retailPrice": 0.0365,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series",
+   "skuName": "D2s v3",
+   "meterName": "D2s v3",
+   "retailPrice": 0.1589,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-07-21T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series Windows",
+   "skuName": "D2s v3 Spot",
+   "meterName": "D2s v3 Spot",
+   "retailPrice": 0.075,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series",
+   "skuName": "E2s v3 Spot",
+   "meterName": "E2s v3 Spot",
+   "retailPrice": 0.0539,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series",
+   "skuName": "D2s v3 Low Priority",
+   "meterName": "D2s v3 Low Priority",
+   "retailPrice": 0.0315,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-11-03T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series",
+   "skuName": "E2a v4 Low Priority",
+   "meterName": "E2a v4/E2as v4 Low Priority",
+   "retailPrice": 0.0395,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series Windows",
+   "skuName": "E2s v3 Low Priority",
+   "meterName": "E2s v3 Low Priority",
+   "retailPrice": 0.136,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-05-10T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series",
+   "skuName": "E2s v3",
+   "meterName": "E2s v3",
+   "retailPrice": 0.209,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series",
+   "skuName": "D2s v3 Spot",
+   "meterName": "D2s v3 Spot",
+   "retailPrice": 0.041,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series",
+   "skuName": "E2s v3 Low Priority",
+   "meterName": "E2s v3 Low Priority",
+   "retailPrice": 0.0415,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-05-10T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series Windows",
+   "skuName": "D2s v3 Low Priority",
+   "meterName": "D2s v3 Low Priority",
+   "retailPrice": 0.116,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-11-03T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series Windows",
+   "skuName": "E2s v3",
+   "meterName": "E2s v3",
+   "retailPrice": 0.3407,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series",
+   "skuName": "E2a v4",
+   "meterName": "E2a v4/E2as v4",
+   "retailPrice": 0.1975,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series Windows",
+   "skuName": "E2a v4 Low Priority",
+   "meterName": "E2a v4/E2as v4 Low Priority",
+   "retailPrice": 0.1317,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines ESv3 Series Windows",
+   "skuName": "E2s v3 Spot",
+   "meterName": "E2s v3 Spot",
+   "retailPrice": 0.0879,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines DSv3 Series Windows",
+   "skuName": "D2s v3",
+   "meterName": "D2s v3",
+   "retailPrice": 0.2906,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-07-21T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Machines",
+   "productName": "Virtual Machines Eav4 Series Windows",
+   "skuName": "E2a v4 Spot",
+   "meterName": "E2a v4/E2as v4 Spot",
+   "retailPrice": 0.0608,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-08-01T00:00:00Z"
+  }
+ ],
+ "disk": [
+  {
+   "serviceName": "Storage",
+   "productName": "Premium SSD Managed Disks",
+   "skuName": "P10 LRS",
+   "meterName": "P10 LRS Disk Mount",
+   "retailPrice": 1.5632,
+   "unitOfMeasure": "1/Month",
+   "effectiveStartDate": "2021-07-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Storage",
+   "productName": "Premium SSD Managed Disks",
+   "skuName": "P10 LRS",
+   "meterName": "P10 LRS Disk",
+   "retailPrice": 28.2177,
+   "unitOfMeasure": "1/Month",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  }
+ ],
+ "aks": [
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service",
+   "skuName": "Standard",
+   "meterName": "Standard Uptime SLA",
+   "retailPrice": 0.1431,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-03-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic GPU Accelerated",
+   "retailPrice": 0.0618,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic Compute Optimized",
+   "retailPrice": 0.021,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic Confidential Compute",
+   "retailPrice": 0.0208,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic Hosted Control Plane",
+   "retailPrice": 0.229,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service",
+   "skuName": "FreeTierInfrastructureCost",
+   "meterName": "FreeTierInfrastructureCost Uptime SLA",
+   "retailPrice": 0.0716,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic High Performance Compute",
+   "retailPrice": 0.0126,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic General Purpose",
+   "retailPrice": 0.0135,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service",
+   "skuName": "Standard",
+   "meterName": "Standard Long Term Support",
+   "retailPrice": 0.8589,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic Storage Optimized",
+   "retailPrice": 0.0249,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Kubernetes Service",
+   "productName": "Azure Kubernetes Service - Automatic",
+   "skuName": "Automatic",
+   "meterName": "Automatic Memory Optimized",
+   "retailPrice": 0.0213,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-11-01T00:00:00Z"
+  }
+ ],
+ "lb": [
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Data Processed - Free",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2020-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Included LB Rules and Outbound Rules",
+   "retailPrice": 0.0358,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2018-04-11T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Gateway",
+   "meterName": "Gateway Data Processed",
+   "retailPrice": 0.0057,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2023-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Gateway",
+   "meterName": "Gateway Chain",
+   "retailPrice": 0.0143,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Gateway",
+   "meterName": "Gateway",
+   "retailPrice": 0.0179,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Global",
+   "meterName": "Global Data Processed",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2022-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Overage LB Rules and Outbound Rules",
+   "retailPrice": 0.0143,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2018-04-11T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Global",
+   "meterName": "Global Overage LB Rules and Outbound Rules",
+   "retailPrice": 0.0143,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2022-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Included LB Rules and Outbound Rules - Free",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Overage LB Rules and Outbound Rules - Free",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2020-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Global",
+   "meterName": "Global Included LB Rules and Outbound Rules",
+   "retailPrice": 0.0358,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Load Balancer",
+   "productName": "Load Balancer",
+   "skuName": "Standard",
+   "meterName": "Standard Data Processed",
+   "retailPrice": 0.0072,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2018-04-11T00:00:00Z"
+  }
+ ],
+ "ip": [
+  {
+   "serviceName": "Virtual Network",
+   "productName": "IP Addresses",
+   "skuName": "Basic",
+   "meterName": "Basic IPv4 Dynamic Public IP",
+   "retailPrice": 0.0057,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2014-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Network",
+   "productName": "IP Addresses",
+   "skuName": "Global",
+   "meterName": "Global IPv4 Static Public IP",
+   "retailPrice": 0.0143,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2022-03-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Network",
+   "productName": "IP Addresses",
+   "skuName": "Standard",
+   "meterName": "Standard IPv4 Static Public IP",
+   "retailPrice": 0.0072,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2018-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Virtual Network",
+   "productName": "IP Addresses",
+   "skuName": "Basic",
+   "meterName": "Basic IPv4 Static Public IP",
+   "retailPrice": 0.0052,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2014-08-01T00:00:00Z"
+  }
+ ],
+ "servicebus": [
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Basic",
+   "meterName": "Basic Messaging Operations",
+   "retailPrice": 0.0716,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2014-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Hybrid Connections",
+   "meterName": "Hybrid Connections Data Transfer",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2017-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Hybrid Connections",
+   "meterName": "Hybrid Connections Data Transfer",
+   "retailPrice": 1.4315,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2017-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Messaging Operations",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2017-08-15T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Messaging Operations",
+   "retailPrice": 0.7157,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2017-08-15T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Messaging Operations",
+   "retailPrice": 1.1452,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2017-08-15T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Messaging Operations",
+   "retailPrice": 0.2863,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2017-08-15T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Geo Replication Zone 1",
+   "meterName": "Geo Replication Zone 1 Data Transfer",
+   "retailPrice": 0.1288,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2024-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "WCF Relay",
+   "meterName": "WCF Relay",
+   "retailPrice": 0.1431,
+   "unitOfMeasure": "100 Hours",
+   "effectiveStartDate": "2015-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Base Unit",
+   "retailPrice": 14.315,
+   "unitOfMeasure": "1/Month",
+   "effectiveStartDate": "2018-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Premium",
+   "meterName": "Premium Messaging Unit",
+   "retailPrice": 1.3277,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2018-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Brokered Connection",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1",
+   "effectiveStartDate": "2014-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Brokered Connection",
+   "retailPrice": 0.0429,
+   "unitOfMeasure": "1",
+   "effectiveStartDate": "2014-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Brokered Connection",
+   "retailPrice": 0.0358,
+   "unitOfMeasure": "1",
+   "effectiveStartDate": "2014-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Brokered Connection",
+   "retailPrice": 0.0215,
+   "unitOfMeasure": "1",
+   "effectiveStartDate": "2014-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Standard",
+   "meterName": "Standard Base Unit",
+   "retailPrice": 0.0192,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2018-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "Hybrid Connections",
+   "meterName": "Hybrid Connections Listener Unit",
+   "retailPrice": 0.0192,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Service Bus",
+   "productName": "Service Bus",
+   "skuName": "WCF Relay",
+   "meterName": "WCF Relay Message",
+   "retailPrice": 0.0143,
+   "unitOfMeasure": "10K",
+   "effectiveStartDate": "2015-10-01T00:00:00Z"
+  }
+ ],
+ "cosmos": [
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Burstable 2 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.1317,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "General Purpose",
+   "meterName": "General Purpose vCore",
+   "retailPrice": 0.102,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D1s",
+   "meterName": "MVBuilder D1s vCore",
+   "retailPrice": 0.1496,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP4",
+   "meterName": "AP4 Entry Price",
+   "retailPrice": 1.3742,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E4s",
+   "meterName": "E4s",
+   "retailPrice": 0.7759,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "Free Tier",
+   "meterName": "100 RU/s",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2021-07-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D2s",
+   "meterName": "D2s",
+   "retailPrice": 0.2936,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Compute Optimized v6",
+   "meterName": "Compute Optimized v6 vCore",
+   "retailPrice": 0.175,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "Semantic Reranker",
+   "meterName": "Semantic Reranker queries",
+   "retailPrice": 1.4315,
+   "unitOfMeasure": "1K",
+   "effectiveStartDate": "2026-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Backup Globally Redundant Storage",
+   "meterName": "Backup GRS Data Stored",
+   "retailPrice": 0.3006,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 64 vCore",
+   "meterName": "vCore",
+   "retailPrice": 14.451,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "RUs",
+   "meterName": "Data Stored",
+   "retailPrice": 0.3937,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E2s",
+   "meterName": "E2s",
+   "retailPrice": 0.3879,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E4s",
+   "meterName": "E4s",
+   "retailPrice": 2.4049,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D64s",
+   "meterName": "D64s",
+   "retailPrice": 9.3763,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Analytics Storage",
+   "skuName": "Standard",
+   "meterName": "Standard Write Operations",
+   "retailPrice": 0.0859,
+   "unitOfMeasure": "10K",
+   "effectiveStartDate": "2023-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Burstable 1 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.0329,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D4s",
+   "meterName": "D4s",
+   "retailPrice": 2.4049,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilderD16s",
+   "meterName": "MVBuilderD16s vCore",
+   "retailPrice": 2.3935,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 64 vCore",
+   "meterName": "vCore",
+   "retailPrice": 11.211,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "mRUs",
+   "meterName": "100 Multi-master RU/s",
+   "retailPrice": 0.0252,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "General Purpose v6",
+   "meterName": "General Purpose v6 vCore",
+   "retailPrice": 0.1082,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP3",
+   "meterName": "AP3 Entry Price",
+   "retailPrice": 0.6871,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Memory Optimized",
+   "meterName": "Memory Optimized vCore",
+   "retailPrice": 0.1412,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 96 vCore",
+   "meterName": "vCore",
+   "retailPrice": 16.8164,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E64s",
+   "meterName": "E64s",
+   "retailPrice": 38.5646,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "mRUs",
+   "meterName": "Data Stored",
+   "retailPrice": 0.3937,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 16 vCore",
+   "meterName": "vCore",
+   "retailPrice": 3.6127,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "General Purpose - Burstable",
+   "meterName": "General Purpose - Burstable vCore",
+   "retailPrice": 0.0444,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D4s",
+   "meterName": "MVBuilder D4s vCore",
+   "retailPrice": 0.5984,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 4 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.7007,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D16s",
+   "meterName": "D16s",
+   "retailPrice": 9.654,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E32s",
+   "meterName": "E32s",
+   "retailPrice": 19.2909,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Snapshot",
+   "skuName": "Periodic Backup - ZRS",
+   "meterName": "Periodic Backup - ZRS Data Stored",
+   "retailPrice": 0.1933,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2021-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB - PITR",
+   "skuName": "Backup",
+   "meterName": "Cont 30D Bckp Continuous Backup",
+   "retailPrice": 0.3149,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2022-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "Free Tier",
+   "meterName": "100 Multi-master RU/s",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2021-07-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "General Purpose Storage Free",
+   "meterName": "General Purpose Storage Free Data Stored",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node Free",
+   "meterName": "vCore",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 2 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.4516,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E2s",
+   "meterName": "E2s",
+   "retailPrice": 1.2025,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Backup Locally Redundant Storage Free",
+   "meterName": "Backup LRS Free Data Stored",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "General Purpose Storage",
+   "meterName": "General Purpose Storage Data Stored",
+   "retailPrice": 0.1818,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D16s",
+   "meterName": "D16s",
+   "retailPrice": 2.3477,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Backup for Cosmos DB",
+   "skuName": "External Restore",
+   "meterName": "External Restore Data Restore",
+   "retailPrice": 0.2577,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2026-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D8s",
+   "meterName": "MVBuilder D8s vCore",
+   "retailPrice": 1.1967,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Backup Locally Redundant Storage",
+   "meterName": "Backup LRS Data Stored",
+   "retailPrice": 0.1503,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D2s",
+   "meterName": "D2s",
+   "retailPrice": 1.2025,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D64s",
+   "meterName": "MVBuilder D64s vCore",
+   "retailPrice": 9.5739,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Free - Burstable",
+   "meterName": "vCore",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Storage Optimized",
+   "meterName": "Storage Optimized vCore",
+   "retailPrice": 0.268,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-02-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "Free Tier",
+   "meterName": "Data Stored",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2021-07-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP1",
+   "meterName": "AP1 100 RUs",
+   "retailPrice": 0.0206,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2020-05-18T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 8 vCore",
+   "meterName": "vCore",
+   "retailPrice": 1.4014,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "B2S",
+   "meterName": "vCore",
+   "retailPrice": 0.1317,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E8s",
+   "meterName": "E8s",
+   "retailPrice": 1.546,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 32 vCore",
+   "meterName": "vCore",
+   "retailPrice": 5.6055,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP2",
+   "meterName": "AP2 Entry Price",
+   "retailPrice": 0.2748,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E8s",
+   "meterName": "E8s",
+   "retailPrice": 4.827,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Memory Optimized v6",
+   "meterName": "Memory Optimized v6 vCore",
+   "retailPrice": 0.1501,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 96 vCore",
+   "meterName": "vCore",
+   "retailPrice": 21.6764,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 1 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.2258,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 104 vCore",
+   "meterName": "vCore",
+   "retailPrice": 23.4828,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E64s",
+   "meterName": "E64s",
+   "retailPrice": 11.4091,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E16s",
+   "meterName": "E16s",
+   "retailPrice": 3.1064,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 4 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.9032,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D32s",
+   "meterName": "MVBuilder D32s vCore",
+   "retailPrice": 4.7869,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - Memory Optimized",
+   "skuName": "E32s",
+   "meterName": "E32s",
+   "retailPrice": 6.2127,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Analytics Storage",
+   "skuName": "Standard",
+   "meterName": "Standard Read Operations",
+   "retailPrice": 0.0083,
+   "unitOfMeasure": "10K",
+   "effectiveStartDate": "2023-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "Free",
+   "meterName": "Free 100 Multi-master RU/s",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2018-09-24T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB - Ingestion",
+   "skuName": "Data Ingestion",
+   "meterName": "Data Ingestion",
+   "retailPrice": 0.2577,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2026-09-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node Free",
+   "meterName": "vCore",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D8s",
+   "meterName": "D8s",
+   "retailPrice": 4.827,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "S3",
+   "meterName": "S3",
+   "retailPrice": 0.2305,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-02-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Snapshot",
+   "skuName": "Standard",
+   "meterName": "Backup Data Stored",
+   "retailPrice": 0.1861,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2020-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB - PITR",
+   "skuName": "Cont 7D Bkup",
+   "meterName": "Cont 7D Bkup Continuous Backup",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2023-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 32 vCore",
+   "meterName": "vCore",
+   "retailPrice": 7.2255,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Compute Optimized",
+   "meterName": "Compute Optimized vCore",
+   "retailPrice": 0.1647,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Backup Globally Redundant Storage Free",
+   "meterName": "Backup GRS Free Data Stored",
+   "retailPrice": 0.0,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP1",
+   "meterName": "AP1 Entry Price",
+   "retailPrice": 0.055,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - Memory Optimized Compute",
+   "skuName": "E16s",
+   "meterName": "E16s",
+   "retailPrice": 9.654,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "RUs",
+   "meterName": "100 RU/s",
+   "retailPrice": 0.0126,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "B2MS",
+   "meterName": "vCore",
+   "retailPrice": 0.1738,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2026-03-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D32s",
+   "meterName": "D32s",
+   "retailPrice": 19.2909,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Analytics Storage",
+   "skuName": "Standard",
+   "meterName": "Standard Data Stored",
+   "retailPrice": 0.0429,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2023-05-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "RUm",
+   "meterName": "Data Stored",
+   "retailPrice": 0.3937,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2020-01-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "RUm",
+   "meterName": "1000 RU/m",
+   "retailPrice": 0.0046,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2017-11-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP4",
+   "meterName": "AP4 100 RUs",
+   "retailPrice": 0.0206,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D8s",
+   "meterName": "D8s",
+   "retailPrice": 1.1724,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "S1",
+   "meterName": "S1",
+   "retailPrice": 0.0587,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-02-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Cosmos DB Compute Attached SSD Disk",
+   "skuName": "256 GiB",
+   "meterName": "256 GiB Disk",
+   "retailPrice": 0.0859,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB - PITR",
+   "skuName": "Backup",
+   "meterName": "Cont 30D Bckp Data Restore",
+   "retailPrice": 0.2362,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2022-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB",
+   "skuName": "S2",
+   "meterName": "S2",
+   "retailPrice": 0.1145,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2017-02-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 16 vCore",
+   "meterName": "vCore",
+   "retailPrice": 2.8027,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Worker Node 8 vCore",
+   "meterName": "vCore",
+   "retailPrice": 1.8064,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 1 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.1072,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Materialized Views",
+   "skuName": "MVBuilder D2s",
+   "meterName": "MVBuilder D2s vCore",
+   "retailPrice": 0.2992,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-08-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Graph API - General Purpose Compute",
+   "skuName": "D64s",
+   "meterName": "D64s",
+   "retailPrice": 38.5646,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "B8MS",
+   "meterName": "vCore",
+   "retailPrice": 1.0536,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP2",
+   "meterName": "AP2 100 RUs",
+   "retailPrice": 0.0206,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB autoscale",
+   "skuName": "AP3",
+   "meterName": "AP3 100 RUs",
+   "retailPrice": 0.0206,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2023-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "Coordinator Node 2 vCore",
+   "meterName": "vCore",
+   "retailPrice": 0.3503,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2024-12-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Snapshot",
+   "skuName": "Periodic Backup - LRS",
+   "meterName": "Periodic Backup - LRS Data Stored",
+   "retailPrice": 0.1546,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2021-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D32s",
+   "meterName": "D32s",
+   "retailPrice": 4.6953,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Garnet Cache",
+   "skuName": "Premium SSD Managed Disk",
+   "meterName": "Premium SSD Managed Disk",
+   "retailPrice": 0.0004,
+   "unitOfMeasure": "1/Hour",
+   "effectiveStartDate": "2026-02-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Dedicated Gateway - General Purpose",
+   "skuName": "D4s",
+   "meterName": "D4s",
+   "retailPrice": 0.5869,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2020-11-04T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB serverless",
+   "skuName": "RUs",
+   "meterName": "1M RUs",
+   "retailPrice": 0.3937,
+   "unitOfMeasure": "1M",
+   "effectiveStartDate": "2021-07-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "B4MS",
+   "meterName": "vCore",
+   "retailPrice": 0.5268,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "B1MS",
+   "meterName": "vCore",
+   "retailPrice": 0.0329,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2023-10-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB - PITR",
+   "skuName": "Backup",
+   "meterName": "Cont 30D Bckp On Demand Backup",
+   "retailPrice": 0.1575,
+   "unitOfMeasure": "1 GB",
+   "effectiveStartDate": "2021-06-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure Cosmos DB Snapshot",
+   "skuName": "Periodic Backup - RA-GRS",
+   "meterName": "Periodic Backup - RA-GRS Data Stored",
+   "retailPrice": 0.3106,
+   "unitOfMeasure": "1 GB/Month",
+   "effectiveStartDate": "2021-04-01T00:00:00Z"
+  },
+  {
+   "serviceName": "Azure Cosmos DB",
+   "productName": "Azure DocumentDB",
+   "skuName": "1 vCore - autoscale",
+   "meterName": "vCore",
+   "retailPrice": 0.1608,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2025-12-01T00:00:00Z"
+  }
+ ],
+ "adx": [
+  {
+   "serviceName": "Azure Data Explorer",
+   "productName": "Azure Data Explorer",
+   "skuName": "Standard",
+   "meterName": "Standard Engine Cluster Markup",
+   "retailPrice": 0.1575,
+   "unitOfMeasure": "1 Hour",
+   "effectiveStartDate": "2019-04-01T00:00:00Z"
+  }
+ ]
+}
