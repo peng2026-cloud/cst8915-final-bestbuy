@@ -25,10 +25,10 @@ Azure services:
 
 Four chains, following the step numbers in the diagram:
 
-- **Customer (steps 1 to 4):** store-front places the order → order-service stamps `orderDate` and sends it to the Service Bus queue `orders` → makeline-service receives it → makeline-service saves it in Cosmos DB with status Pending.
-- **Employee (step 5):** store-admin opens the order → makeline-service sets the status to Complete.
-- **Store manager (steps 6 and 7):** the orders are exported from Cosmos DB to Data Explorer → the manager runs the revenue query.
-- **Developer (steps 8 to 11):** git push starts GitHub Actions → the pipeline builds, tests and pushes the image to Docker Hub → `kubectl set image` updates the deployment → AKS pulls the new image.
+- **Customer:** (1) store-front places the order with order-service → (2) order-service stamps `orderDate` and sends the order to the Service Bus queue `orders` → (3) makeline-service receives it from the queue → (4) makeline-service saves it in Cosmos DB with status Pending.
+- **Employee:** (5) store-admin completes the order through makeline-service, which sets the status to Complete.
+- **Store manager:** (6) the orders are exported from Cosmos DB to Data Explorer → (7) the manager runs the revenue query in Data Explorer.
+- **Developer:** (8) git push starts GitHub Actions, which builds and tests the image → (9) the pipeline pushes the image to Docker Hub → (10) the pipeline runs `kubectl set image` on AKS → (11) AKS pulls the new image from Docker Hub.
 
 Configuration:
 
