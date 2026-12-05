@@ -26,7 +26,6 @@ Azure services:
 Four chains, following the step numbers in the diagram:
 
 - **Customer**
-  - store-front → product-service: `GET /products`, the product list
   - (1) store-front → order-service: `POST /order`
   - (2) order-service → Service Bus queue `orders`: AMQP send
 - **Employee**
@@ -35,7 +34,6 @@ Four chains, following the step numbers in the diagram:
   - (5) makeline-service → store-admin: `GET /order/fetch`, the order list
   - (6) store-admin → makeline-service: `PUT /order`, the employee completes an order
   - (7) makeline-service → Cosmos DB: `PatchItem`, status Complete
-  - store-admin → product-service: `POST`, `PUT /product` and `POST /ai/generate`; product-service → ai-service → OpenAI API for AI product text
 - **Store manager**
   - (8) Cosmos DB → Data Explorer: `.set-or-replace`
   - (9) Data Explorer → store manager: the revenue KQL query
