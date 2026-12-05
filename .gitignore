@@ -1,0 +1,4 @@
+secrets.yaml
+*.kubeconfig
+kubeconfig*
+__pycache__/

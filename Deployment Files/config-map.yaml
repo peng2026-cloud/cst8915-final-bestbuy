@@ -1,0 +1,21 @@
+# Non-secret settings for the managed message broker and database.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestbuy-config
+data:
+  # Azure Service Bus (Basic tier), queue "orders", reached over AMQP 1.0 with TLS
+  ORDER_QUEUE_HOSTNAME: bestbuy-sb-pw.servicebus.windows.net
+  ORDER_QUEUE_PORT: "5671"
+  ORDER_QUEUE_TRANSPORT: tls
+  ORDER_QUEUE_URI: amqps://bestbuy-sb-pw.servicebus.windows.net
+  ORDER_QUEUE_NAME: orders
+  ORDER_QUEUE_SENDER_RULE: sender      # send-only SAS rule, used by order-service
+  ORDER_QUEUE_LISTENER_RULE: listener  # listen-only SAS rule, used by makeline-service
+  # Azure Cosmos DB for NoSQL, database "orderdb", container "orders" partitioned by /storeId
+  ORDER_DB_API: cosmosdbsql
+  ORDER_DB_URI: https://bestbuy-cosmos-pw.documents.azure.com:443/
+  ORDER_DB_NAME: orderdb
+  ORDER_DB_CONTAINER_NAME: orders
+  ORDER_DB_PARTITION_KEY: storeId
+  ORDER_DB_PARTITION_VALUE: bestbuy
