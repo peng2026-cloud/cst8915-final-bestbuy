@@ -43,6 +43,7 @@ total = sum(r[3] for r in rows)
 alt = [
  ("AKS Standard tier (uptime SLA)", f"730 h x {aks_std}/h", H * aks_std),
  ("Cosmos DB free tier discount (first 1000 RU/s and 25 GB)", "applies to one account per subscription", -(4 * H * ru100 + cosmos_gb)),
+ ("Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain)", f"-(730 h x {vm_e2}/h + {p10})", -(H * vm_e2 + p10)),
  ("Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4", f"730 h x ({adx_vm} VM + 2 vCores x {adx_markup} markup)", H * (adx_vm + 2 * adx_markup)),
 ]
 md = ["| # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) |", "|---|---|---|---|---:|"]

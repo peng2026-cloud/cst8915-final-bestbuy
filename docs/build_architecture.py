@@ -1,0 +1,131 @@
+"""Architecture diagram for the README -> docs/architecture.drawio and docs/architecture.png (draw.io desktop)."""
+import os
+import shutil
+import sys
+from xml.sax.saxutils import escape
+
+sys.path.insert(0, r"C:\Users\40270\Desktop\workspace\cloud\courses\cloud-solutions-architecture-cst8912\presentation\source")
+import drawio_lib as L  # noqa: E402
+from drawio_lib import FONT, add, icon, text  # noqa: E402
+
+DOCS = os.path.dirname(os.path.abspath(__file__))
+L.HERE = os.path.join(DOCS, "src")
+os.makedirs(L.HERE, exist_ok=True)
+os.makedirs(os.path.join(DOCS, "figures"), exist_ok=True)
+
+GROUP = ("rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;"
+         "dashPattern=6 4;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;"
+         f"fontSize=16;fontFamily={FONT};fontColor=#0078D4;")
+AZURE = GROUP.replace("strokeColor=#999999", "strokeColor=#0078D4")
+AKS = GROUP.replace("strokeColor=#999999", "strokeColor=#326CE5").replace("fontColor=#0078D4", "fontColor=#326CE5")
+POD = ("rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#326CE5;strokeWidth=2;"
+       f"fontSize=15;fontFamily={FONT};fontColor=#222222;fontStyle=1;")
+EXT = POD.replace("strokeColor=#326CE5", "strokeColor=#666666")
+CICD = "#6B2FBA"
+QUOTE = {'"': "&quot;"}
+
+
+def frame(t):
+    return (f"<span style='display:inline-block;border:2.5px solid #F2A900;border-radius:5px;padding:3px 10px;"
+            f"background:#F5F5F5;line-height:1.3;font-weight:normal;'>{t}</span>")
+
+
+def num(n, label):
+    circle = ("<span style='display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;"
+              f"background:#107C10;color:#FFFFFF;font-weight:bold;text-align:center;'>{n}</span>")
+    return (f"<span style='display:inline-flex;flex-direction:column;align-items:center;'>"
+            f"<span style='height:26px;'>{circle}</span>{frame(label)}"
+            f"<span style='display:inline-block;height:26px;'></span></span>")
+
+
+def edge(src, dst, label="", exit=None, entry=None, points=None, color="#333333", at=0, dashed=False):
+    i = L.nid()
+    style = (f"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;"
+             f"strokeColor={color};fontSize=14;fontFamily={FONT};fontColor=#000000;labelBackgroundColor=none;"
+             f"{'dashed=1;' if dashed else ''}")
+    if exit:
+        style += f"exitX={exit[0]};exitY={exit[1]};exitDx=0;exitDy=0;"
+    if entry:
+        style += f"entryX={entry[0]};entryY={entry[1]};entryDx=0;entryDy=0;"
+    pts = ""
+    if points:
+        pts = '<Array as="points">' + "".join(f'<mxPoint x="{px}" y="{py}"/>' for px, py in points) + "</Array>"
+    L.cells.append(
+        f'<mxCell id="{i}" value="{escape(label, QUOTE)}" style="{style}" edge="1" parent="1" source="{src}" target="{dst}">'
+        f'<mxGeometry relative="1" x="{at}" as="geometry">{pts}</mxGeometry></mxCell>')
+
+
+def legend_line(x, y, label, color="#333333", w=300):
+    i = L.nid()
+    L.cells.append(
+        f'<mxCell id="{i}" value="" style="html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor={color};" '
+        f'edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="{x}" y="{y}" as="sourcePoint"/>'
+        f'<mxPoint x="{x + 50}" y="{y}" as="targetPoint"/></mxGeometry></mxCell>')
+    text(label, x + 60, y - 12, w, 24, size=13, align="left")
+
+
+def pod(name, x, y):
+    return add(name, POD, x, y, 170, 50)
+
+
+W, H = 1260, 975
+
+# Top row: delivery (outside Azure)
+dev = icon("identity/Users", "<b>Developer</b>", 70, 20, lh=24)
+gha = add("GitHub Actions", EXT, 330, 27, 170, 50)
+hub = add("Docker Hub", EXT, 600, 27, 170, 50)
+
+# Azure and the AKS cluster
+group_azure = add("Microsoft Azure", AZURE, 230, 150, 990, 780)
+aks = add("AKS cluster", AKS, 260, 190, 560, 620)
+
+front = pod("store-front", 300, 320)
+admin = pod("store-admin", 300, 540)
+ai = pod("ai-service", 300, 690)
+vcust = pod("virtual-customer", 600, 230)
+order = pod("order-service", 600, 320)
+product = pod("product-service", 600, 430)
+make = pod("makeline-service", 600, 540)
+vwork = pod("virtual-worker", 600, 690)
+
+sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 930, 313, pos="right", lw=200)
+cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 930, 533, pos="right", lw=200)
+adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 930, 840, pos="right", lw=200)
+
+# People on the left, OpenAI outside Azure
+customer = icon("identity/Users", "<b>Customer</b>", 70, 313, lh=24)
+employee = icon("identity/Users", "<b>Employee</b>", 70, 533, lh=24)
+openai = add("OpenAI API", EXT, 30, 690, 150, 50)
+manager = icon("identity/Users", "<b>Store manager</b>", 70, 840, lh=24, lw=140)
+
+# Order flow
+edge(customer, front, entry=(0, 0.5))
+edge(employee, admin, entry=(0, 0.5))
+edge(front, order, num(1, "place order"), exit=(1, 0.5), entry=(0, 0.5))
+edge(vcust, order, exit=(0.5, 1), entry=(0.5, 0))
+edge(front, product, exit=(1, 0.85), entry=(0, 0.5), points=[(540, 362), (540, 455)])
+edge(order, sb, num(2, "send"), exit=(1, 0.5), entry=(0, 0.5))
+edge(make, sb, num(3, "receive"), exit=(1, 0.15), entry=(0.5, 1), points=[(872, 547), (872, 420), (962, 420)], at=-0.15)
+edge(make, cosmos, num(4, "save"), exit=(1, 0.7), entry=(0, 0.66), at=0.45)
+edge(admin, make, num(5, "fulfil"), exit=(1, 0.5), entry=(0, 0.5))
+edge(vwork, make, exit=(0.5, 0), entry=(0.5, 1))
+edge(admin, ai, exit=(0.5, 1), entry=(0.5, 0))
+edge(ai, openai, exit=(0, 0.5), entry=(1, 0.5))
+edge(cosmos, adx, num(6, "export"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
+edge(manager, adx, num(7, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
+
+# Delivery flow
+edge(dev, gha, frame("git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, hub, frame("push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 560, 4), 0), color=CICD)
+edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((685 - 260) / 560, 4), 0), color=CICD, dashed=True)
+
+# Legend
+text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
+legend_line(110, 957, "order flow (numbered steps)")
+legend_line(470, 957, "build and deploy", color=CICD)
+
+L.save("architecture", W, H)
+shutil.move(os.path.join(DOCS, "figures", "architecture.png"), os.path.join(DOCS, "architecture.png"))
+os.rmdir(os.path.join(DOCS, "figures"))
+print("done")
