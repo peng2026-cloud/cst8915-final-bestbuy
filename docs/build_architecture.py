@@ -70,34 +70,35 @@ def pod(name, x, y):
     return add(name, POD, x, y, 170, 50)
 
 
-W, H = 1330, 975
+W, H = 1830, 975
 
 # Top row: delivery (outside Azure)
 dev = icon("identity/Users", "<b>Developer</b>", 70, -40, lh=24)
-gha = add("GitHub Actions", EXT, 330, -33, 170, 50)
-hub = add("Docker Hub", EXT, 720, -33, 170, 50)
+gha = add("GitHub Actions", EXT, 480, -33, 170, 50)
+hub = add("Docker Hub", EXT, 1060, -33, 170, 50)
 
-# Azure and the AKS cluster
-group_azure = add("Microsoft Azure", AZURE, 230, 170, 1060, 760)
-aks = add("AKS cluster", AKS, 260, 210, 600, 600)
+# Azure and the AKS cluster: column L = ai-service, M = store-front, product, store-admin, R = order side
+group_azure = add("Microsoft Azure", AZURE, 230, 170, 1560, 760)
+AKS_X, AKS_W = 260, 1080
+aks = add("AKS cluster", AKS, AKS_X, 210, AKS_W, 600)
 
-front = pod("store-front", 300, 320)
-admin = pod("store-admin", 300, 540)
-ai = pod("ai-service", 300, 690)
-vcust = pod("virtual-customer", 640, 230)
-order = pod("order-service", 640, 320)
-product = pod("product-service", 640, 430)
-make = pod("makeline-service", 640, 540)
-vwork = pod("virtual-worker", 640, 690)
+ai = add("ai-service", POD, 470, 450, 150, 50)
+front = pod("store-front", 790, 320)
+product = pod("product-service", 790, 450)
+admin = pod("store-admin", 790, 580)
+vcust = pod("virtual-customer", 1130, 230)
+order = pod("order-service", 1130, 320)
+make = pod("makeline-service", 1130, 580)
+vwork = pod("virtual-worker", 1130, 720)
 
-sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 1000, 313, pos="right", lw=200)
-cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 1000, 533, pos="right", lw=200)
-adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 1000, 840, pos="right", lw=200)
+sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 1490, 313, pos="right", lw=200)
+cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 1490, 573, pos="right", lw=200)
+adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 1490, 840, pos="right", lw=200)
 
-# People on the left, OpenAI outside Azure
+# People on the left, OpenAI (api.openai.com, not Azure) outside Azure
 customer = icon("identity/Users", "<b>Customer</b>", 70, 313, lh=24)
-employee = icon("identity/Users", "<b>Employee</b>", 70, 533, lh=24)
-openai = add("OpenAI API", EXT, 30, 690, 150, 50)
+openai = add("OpenAI API", EXT, 20, 450, 140, 50)
+employee = icon("identity/Users", "<b>Employee</b>", 70, 573, lh=24)
 manager = icon("identity/Users", "<b>Store manager</b>", 70, 840, lh=24, lw=140)
 
 # Order flow
@@ -105,30 +106,35 @@ edge(customer, front, entry=(0, 0.5))
 edge(employee, admin, entry=(0, 0.5))
 edge(front, order, num(1, "POST /order"), exit=(1, 0.5), entry=(0, 0.5))
 edge(vcust, order, exit=(0.5, 1), entry=(0.5, 0))
-edge(product, front, frame("GET /products"), exit=(0, 0.5), entry=(1, 0.85), points=[(555, 455), (555, 362)], dashed=True)
 edge(order, sb, num(2, "AMQP send"), exit=(1, 0.5), entry=(0, 0.5), at=0.3)
-edge(sb, make, num(3, "AMQP receive"), dashed=True, exit=(0.5, 1), entry=(0.8, 0), points=[(1032, 510), (780, 510)], at=-0.65)
+edge(sb, make, num(3, "AMQP receive"), dashed=True, exit=(0.5, 1), entry=(0.8, 0), points=[(1522, 540), (1266, 540)], at=-0.65)
 edge(make, cosmos, num((4, 7), "CreateItem<br>PatchItem"), exit=(1, 0.7), entry=(0, 0.66), at=0.3)
 edge(admin, make, num(6, "PUT /order"), exit=(1, 0.5), entry=(0, 0.5))
-edge(make, admin, num(5, "GET /order/fetch"), exit=(0.2, 1), entry=(0.8, 1), points=[(674, 648), (436, 648)], dashed=True)
+edge(make, admin, num(5, "GET /order/fetch"), exit=(0.2, 1), entry=(0.8, 1), points=[(1164, 688), (926, 688)], dashed=True)
 edge(vwork, make, exit=(0.5, 0), entry=(0.5, 1))
-edge(ai, admin, exit=(0.5, 0), entry=(0.5, 1), dashed=True)
-edge(openai, ai, exit=(1, 0.5), entry=(0, 0.5), dashed=True)
+
+# Products and AI text: store-admin calls product-service, which forwards AI requests to ai-service
+edge(product, front, frame("GET /products"), exit=(0.5, 0), entry=(0.5, 1), dashed=True)
+edge(admin, product, frame("POST, PUT /product<br>POST /ai/generate"), exit=(0.5, 0), entry=(0.5, 1))
+edge(product, ai, frame("POST /generate"), exit=(0, 0.5), entry=(1, 0.5))
+edge(ai, openai, frame("POST /chat/completions"), exit=(0, 0.5), entry=(1, 0.5), at=-0.32)
+
+# Analytics
 edge(cosmos, adx, num(8, ".set-or-replace"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
-edge(manager, adx, num(9, "KQL query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
+edge(adx, manager, num(9, "KQL query"), exit=(0, 0.5), entry=(1, 0.5), dashed=True, at=-0.55)
 
 # Delivery flow
 edge(dev, gha, num(10, "git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
 edge(gha, hub, num(11, "docker push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, num(12, "kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
-edge(hub, aks, num(13, "image pull"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
+edge(gha, aks, num(12, "kubectl set image"), exit=(0.5, 1), entry=(round((565 - AKS_X) / AKS_W, 4), 0), color=CICD, at=-0.2)
+edge(hub, aks, num(13, "image pull"), exit=(0.5, 1), entry=(round((1145 - AKS_X) / AKS_W, 4), 0), color=CICD, dashed=True, at=-0.2)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
 legend_line(110, 957, "push: the sender makes the call", w=230)
-legend_line(420, 957, "pull: the receiver makes the call", dashed=True, w=240)
-legend_line(740, 957, "steps 10 to 13: developer", color=CICD, w=200)
-text("Arrows point the way the data moves.", 1010, 945, 300, 24, size=13, align="left")
+legend_line(440, 957, "pull: the receiver makes the call", dashed=True, w=240)
+legend_line(780, 957, "steps 10 to 13: developer", color=CICD, w=200)
+text("Arrows point the way the data moves.", 1250, 945, 300, 24, size=13, align="left")
 
 L.save("architecture", W, H)
 shutil.move(os.path.join(DOCS, "figures", "architecture.png"), os.path.join(DOCS, "architecture.png"))
