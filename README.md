@@ -35,12 +35,9 @@ Azure services:
 | 6 | Cosmos DB | Data Explorer | The export reads the orders and loads one row per order line into the table `OrderLines`. | [analytics/export_orders.py](analytics/export_orders.py) |
 | 7 | Store manager | Data Explorer | The manager runs the revenue query. | [analytics/revenue_by_category.kql](analytics/revenue_by_category.kql) |
 
-Other components:
+Configuration:
 
-- product-service serves the catalog of nine products to the store front, the admin site and virtual-customer.
-- ai-service writes product descriptions for the admin site by calling the OpenAI API.
 - The ConfigMap `bestbuy-config` holds the endpoints and names; the Secret `bestbuy-secrets` holds the Service Bus and Cosmos DB keys.
-- A push to a component's repository runs its GitHub Actions pipeline, which tests the image, publishes it to Docker Hub with the tag `final` and rolls the AKS deployment to it.
 
 ## 3. Design and pricing rationale
 
@@ -52,16 +49,13 @@ Other components:
 | 2 | Hand orders to fulfilment asynchronously | Azure Service Bus, Basic tier, queue `orders` | The store needs one queue and nothing else, and Basic "supports queues only". | Standard "adds topics and subscriptions, sessions, transactions, and duplicate detection". Duplicate detection would protect against a resent order; it becomes worth paying for when a second subscriber (for example email receipts) is added. | 30,000 operations per month | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only); [Microsoft, 2026c, “Choosing a tier” section, para. 3](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Adds%20topics%20and%20subscriptions) |
 | 3 | Keep orders and their status | Azure Cosmos DB for NoSQL, 400 RU/s provisioned on the container, free tier on | With free tier on, "you get the first 1000 RU/s and 25 GB of storage in the account for free", so the prototype database costs nothing. | Serverless suits "intermittent or unpredictable traffic", which fits a store with about 14 orders an hour, but "free tier is currently not available for serverless accounts". Provisioned also gives the store "predictable performance" during sales peaks. | 400 RU/s, 1 GB | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, note](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=Free%20tier%20is%20currently%20not%20available%20for%20serverless%20accounts); [Microsoft, 2026e, “Detailed comparison” section, table](https://learn.microsoft.com/en-us/azure/cosmos-db/throughput-serverless#:~:text=Workloads%20with%20intermittent%20or%20unpredictable%20traffic) |
 | 4 | Answer the manager's question | Azure Data Explorer, free cluster | The free cluster needs no subscription, and Microsoft grants its use "at no charge for commercial or non-commercial use for a period of one year". Its storage of about 100 GB is far more than the store needs: the 182 order lines take about 16 KB. | Free clusters "are excluded from all service level agreements". A paid Dev(No SLA) cluster costs 374.12 CAD per month; that money is better spent once Best Buy needs the data in its own subscription. | 182 rows today | [Microsoft, 2026g, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use); [Microsoft, 2026g, “Specifications” section, table](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=Storage%20%28uncompressed%29); [Microsoft, 2026g, “Disclaimer” section, para. 2](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=are%20excluded%20from%20all%20service%20level%20agreements) |
-| 5 | Store the images | Docker Hub, public repositories | The course pipelines already publish there, and the public images are not billed in this project. | Azure Container Registry would keep the images private and inside Azure, but it is one more resource to pay for and manage. | 8 images, tag `final` | [ci_cd.yaml](https://github.com/peng2026-cloud/order-service-L8/blob/main/.github/workflows/ci_cd.yaml) |
 
 ### 3.2 Monthly cost at 10,000 orders per month
 
 Region and prices:
 
 - The estimate is for Canada Central, the region a Canadian store would choose. The prototype itself runs in West US on the student subscription.
-- Prices are pay-as-you-go list prices in CAD before any credit, read from the Azure Retail Prices API on 2026-12-05 by [cost/fetch_prices.py](cost/fetch_prices.py) and saved in [cost/prices_canadacentral.json](cost/prices_canadacentral.json).
-- The API returns retail prices "for all Azure services" ([Microsoft, 2026b, “Azure Retail Prices overview” section, para. 1](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=get%20retail%20prices%20for%20all%20Azure%20services)).
-- Its non-USD prices are given "for your reference to help you estimate budget expenses" ([Microsoft, 2026b, “Azure Retail Prices overview” section, note](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=for%20your%20reference%20to%20help%20you%20estimate%20budget%20expenses)).
+- Prices are pay-as-you-go list prices in CAD before any credit, read from the Azure Retail Prices API on 2026-12-05 by [cost/fetch_prices.py](cost/fetch_prices.py) and saved in [cost/prices_canadacentral.json](cost/prices_canadacentral.json) ([Microsoft, 2026b, “Azure Retail Prices overview” section, para. 1](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=get%20retail%20prices%20for%20all%20Azure%20services)).
 
 Assumptions:
 
@@ -82,7 +76,6 @@ Assumptions:
 | 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [meter](cost/prices_canadacentral.json) `Basic Messaging Operations` |
 | 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [meters](cost/prices_canadacentral.json) `100 RU/s`, `Data Stored` |
 | 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026g, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
-| 10 | Docker Hub | public images | not an Azure service, not billed in this project | 0.00 | this project's Docker Hub account |
 | | **Total** | | | **548.38** | [cost/estimate.py](cost/estimate.py), [cost/estimate.md](cost/estimate.md) |
 
 - The nodes and their disks are 86% of the bill.
@@ -150,7 +143,6 @@ How I know the result is correct:
 
 ## 5. Deployment instructions
 
-- Run from the repository root.
 - In Git Bash, run `export MSYS_NO_PATHCONV=1` first (see section 8).
 
 1. Create the resource group, the cluster and the two node pools:
@@ -206,10 +198,6 @@ How I know the result is correct:
 
    - Run `analytics/ingest_order_lines.kql` and then `analytics/revenue_by_category.kql` in the Data Explorer web UI.
    - Compare with `python analytics/verify_cosmos.py` (same `COSMOS_KEY`).
-
-7. When the store is not needed:
-   - `az aks stop -g BestBuyRG -n BestBuyCluster`
-   - `az group delete -n BestBuyRG` at the end.
 
 ### 5.1 Deployment Files
 
