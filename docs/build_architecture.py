@@ -68,29 +68,29 @@ def pod(name, x, y):
     return add(name, POD, x, y, 170, 50)
 
 
-W, H = 1260, 975
+W, H = 1330, 975
 
 # Top row: delivery (outside Azure)
 dev = icon("identity/Users", "<b>Developer</b>", 70, 20, lh=24)
 gha = add("GitHub Actions", EXT, 330, 27, 170, 50)
-hub = add("Docker Hub", EXT, 600, 27, 170, 50)
+hub = add("Docker Hub", EXT, 680, 27, 170, 50)
 
 # Azure and the AKS cluster
-group_azure = add("Microsoft Azure", AZURE, 230, 150, 990, 780)
-aks = add("AKS cluster", AKS, 260, 190, 560, 620)
+group_azure = add("Microsoft Azure", AZURE, 230, 170, 1060, 760)
+aks = add("AKS cluster", AKS, 260, 210, 600, 600)
 
 front = pod("store-front", 300, 320)
 admin = pod("store-admin", 300, 540)
 ai = pod("ai-service", 300, 690)
-vcust = pod("virtual-customer", 600, 230)
-order = pod("order-service", 600, 320)
-product = pod("product-service", 600, 430)
-make = pod("makeline-service", 600, 540)
-vwork = pod("virtual-worker", 600, 690)
+vcust = pod("virtual-customer", 640, 230)
+order = pod("order-service", 640, 320)
+product = pod("product-service", 640, 430)
+make = pod("makeline-service", 640, 540)
+vwork = pod("virtual-worker", 640, 690)
 
-sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 930, 313, pos="right", lw=200)
-cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 930, 533, pos="right", lw=200)
-adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 930, 840, pos="right", lw=200)
+sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 1000, 313, pos="right", lw=200)
+cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 1000, 533, pos="right", lw=200)
+adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 1000, 840, pos="right", lw=200)
 
 # People on the left, OpenAI outside Azure
 customer = icon("identity/Users", "<b>Customer</b>", 70, 313, lh=24)
@@ -103,10 +103,10 @@ edge(customer, front, entry=(0, 0.5))
 edge(employee, admin, entry=(0, 0.5))
 edge(front, order, num(1, "place order"), exit=(1, 0.5), entry=(0, 0.5))
 edge(vcust, order, exit=(0.5, 1), entry=(0.5, 0))
-edge(front, product, exit=(1, 0.85), entry=(0, 0.5), points=[(540, 362), (540, 455)])
-edge(order, sb, num(2, "send"), exit=(1, 0.5), entry=(0, 0.5))
-edge(make, sb, num(3, "receive"), exit=(1, 0.15), entry=(0.5, 1), points=[(872, 547), (872, 420), (962, 420)], at=-0.15)
-edge(make, cosmos, num(4, "save"), exit=(1, 0.7), entry=(0, 0.66), at=0.45)
+edge(front, product, exit=(1, 0.85), entry=(0, 0.5), points=[(555, 362), (555, 455)])
+edge(order, sb, num(2, "send"), exit=(1, 0.5), entry=(0, 0.5), at=0.3)
+edge(make, sb, num(3, "receive"), exit=(1, 0.15), entry=(0.5, 1), points=[(905, 547), (905, 420), (1032, 420)], at=-0.15)
+edge(make, cosmos, num(4, "save"), exit=(1, 0.7), entry=(0, 0.66), at=0.3)
 edge(admin, make, num(5, "fulfil"), exit=(1, 0.5), entry=(0, 0.5))
 edge(vwork, make, exit=(0.5, 0), entry=(0.5, 1))
 edge(admin, ai, exit=(0.5, 1), entry=(0.5, 0))
@@ -117,8 +117,8 @@ edge(manager, adx, num(7, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
 # Delivery flow
 edge(dev, gha, frame("git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
 edge(gha, hub, frame("push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 560, 4), 0), color=CICD)
-edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((685 - 260) / 560, 4), 0), color=CICD, dashed=True)
+edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.25)
+edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((765 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.25)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
