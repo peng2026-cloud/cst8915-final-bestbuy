@@ -1,24 +1,16 @@
 # A Cloud-Native Store for Best Buy
 
-| Item | Detail |
-|---|---|
-| Course | CST8915 Full-stack Cloud-native Development |
-| Project | Final Project |
-| Student | Peng Wang |
-| Student number | 041107730 |
-
-Who uses the store:
-
-- Customers order electronics in the store front.
-- Employees fulfil the orders in the admin site.
-- The store manager sees which product category brings in the most revenue.
-
-Azure services:
-
-- Azure Kubernetes Service (AKS) runs the application.
-- Azure Service Bus hands orders from the store to the fulfilment service.
-- Azure Cosmos DB keeps the orders and their status.
-- Azure Data Explorer answers the sales question.
+| Group | Item | Detail |
+|---|---|---|
+| Course | Course | CST8915 Full-stack Cloud-native Development, Final Project |
+| Course | Student | Peng Wang, 041107730 |
+| Users | Customers | Order electronics in the store front. |
+| Users | Employees | Fulfil the orders in the admin site. |
+| Users | Store manager | Sees which product category brings in the most revenue. |
+| Azure services | Azure Kubernetes Service (AKS) | Runs the application. |
+| Azure services | Azure Service Bus | Hands orders from the store to the fulfilment service. |
+| Azure services | Azure Cosmos DB | Keeps the orders and their status. |
+| Azure services | Azure Data Explorer | Answers the sales question. |
 
 ## 1. Manager pitch
 
