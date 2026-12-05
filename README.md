@@ -23,19 +23,12 @@ Azure services:
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
 
-| Chain | Step | From | To | What happens | Source |
-|---|---|---|---|---|---|
-| Customer | 1 | store-front | order-service | The customer adds products to the cart and checks out. virtual-customer does the same automatically, 600 orders per hour, at catalog prices. | [store-front src/App.vue](https://github.com/peng2026-cloud/store-front-L8/blob/main/src/App.vue), [virtual-customer src/main.rs](https://github.com/peng2026-cloud/virtual-customer-L8/blob/main/src/main.rs) |
-| Customer | 2 | order-service | Service Bus queue `orders` | order-service stamps the order with `orderDate` and sends it to the queue over AMQP with the `sender` (Send only) key. | [order-service routes/root.js](https://github.com/peng2026-cloud/order-service-L8/blob/main/routes/root.js) |
-| Customer | 3 | makeline-service | Service Bus queue `orders` | makeline-service receives the waiting orders with the `listener` (Listen only) key. | [makeline-service orderqueue.go](https://github.com/peng2026-cloud/makeline-service-L8/blob/main/orderqueue.go) |
-| Customer | 4 | makeline-service | Cosmos DB `orderdb/orders` | makeline-service stores each order with status Pending, partition key `storeId`. | [makeline-service cosmosdb.go](https://github.com/peng2026-cloud/makeline-service-L8/blob/main/cosmosdb.go) |
-| Employee | 5 | store-admin | makeline-service | The employee opens the order and completes it; makeline-service sets the status to Complete. virtual-worker does the same automatically. | [store-admin src/components/OrderDetail.vue](https://github.com/peng2026-cloud/store-admin-L8/blob/main/src/components/OrderDetail.vue), [virtual-worker src/main.rs](https://github.com/peng2026-cloud/virtual-worker-L8/blob/main/src/main.rs) |
-| Store manager | 6 | Cosmos DB | Data Explorer | The export reads the orders and loads one row per order line into the table `OrderLines`. | [analytics/export_orders.py](analytics/export_orders.py) |
-| Store manager | 7 | Store manager | Data Explorer | The manager runs the revenue query. | [analytics/revenue_by_category.kql](analytics/revenue_by_category.kql) |
-| Developer | 8 | Developer | GitHub Actions | A push to a component repository starts its pipeline, which builds and tests the image. | [ci_cd.yaml](https://github.com/peng2026-cloud/order-service-L8/blob/main/.github/workflows/ci_cd.yaml) |
-| Developer | 9 | GitHub Actions | Docker Hub | The pipeline publishes the tested image under the tag `final`. | [ci_cd.yaml](https://github.com/peng2026-cloud/order-service-L8/blob/main/.github/workflows/ci_cd.yaml) |
-| Developer | 10 | GitHub Actions | AKS cluster | The pipeline runs `kubectl set image` and a rollout restart on the component's deployment. | [ci_cd.yaml](https://github.com/peng2026-cloud/order-service-L8/blob/main/.github/workflows/ci_cd.yaml) |
-| Developer | 11 | Docker Hub | AKS cluster | AKS pulls the new image and replaces the pod. | [bestbuy-all-in-one.yaml](Deployment%20Files/bestbuy-all-in-one.yaml) |
+Four chains, following the step numbers in the diagram:
+
+- **Customer (steps 1 to 4):** store-front places the order → order-service stamps `orderDate` and sends it to the Service Bus queue `orders` → makeline-service receives it → makeline-service saves it in Cosmos DB with status Pending.
+- **Employee (step 5):** store-admin opens the order → makeline-service sets the status to Complete.
+- **Store manager (steps 6 and 7):** the orders are exported from Cosmos DB to Data Explorer → the manager runs the revenue query.
+- **Developer (steps 8 to 11):** git push starts GitHub Actions → the pipeline builds, tests and pushes the image to Docker Hub → `kubectl set image` updates the deployment → AKS pulls the new image.
 
 Configuration:
 
