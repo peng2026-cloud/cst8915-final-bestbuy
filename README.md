@@ -1,10 +1,5 @@
 # CST8915 Final Project: A Cloud-Native Store for Best Buy
 
-| Item | Detail |
-|---|---|
-| Student | Peng Wang |
-| Student number | 041107730 |
-
 Who uses the store:
 
 - Customers order electronics in the store front.
