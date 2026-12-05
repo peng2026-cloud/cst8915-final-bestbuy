@@ -1,0 +1,8 @@
+// Manager question: which product category brings in the most revenue?
+OrderLines
+| summarize Orders = dcount(OrderId), Units = sum(Quantity), Revenue = round(sum(Quantity * UnitPrice), 2) by Category
+| order by Revenue desc
+
+// Totals, to compare with analytics/verify_cosmos.py (computed by Cosmos DB itself)
+OrderLines
+| summarize Orders = dcount(OrderId), Lines = count(), Revenue = round(sum(Quantity * UnitPrice), 2)

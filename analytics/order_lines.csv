@@ -1,0 +1,183 @@
+OrderId,OrderDate,Status,ProductId,Product,Category,Quantity,UnitPrice
+4223,2026-12-05T22:02:39.000Z,Complete,6,Smartwatch,Wearables,1,299.99
+4223,2026-12-05T22:02:39.000Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+4223,2026-12-05T22:02:39.000Z,Complete,5,11-inch Tablet,Computers,2,449.99
+48253,2026-12-05T22:03:09.170Z,Complete,5,11-inch Tablet,Computers,2,449.99
+58848,2026-12-05T22:03:39.369Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+58848,2026-12-05T22:03:39.369Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+58848,2026-12-05T22:03:39.369Z,Complete,6,Smartwatch,Wearables,1,299.99
+55287,2026-12-05T22:04:05.989Z,Complete,5,11-inch Tablet,Computers,2,449.99
+55287,2026-12-05T22:04:05.989Z,Complete,4,Noise-Cancelling Headphones,Audio,1,349.99
+55287,2026-12-05T22:04:05.989Z,Complete,6,Smartwatch,Wearables,1,299.99
+39050,2026-12-05T22:04:09.479Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+68539,2026-12-05T22:04:12.103Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+36985,2026-12-05T22:04:18.286Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+36985,2026-12-05T22:04:18.286Z,Complete,8,Game Console,Gaming,1,649.99
+36985,2026-12-05T22:04:18.286Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+15620,2026-12-05T22:04:24.487Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+46363,2026-12-05T22:04:30.637Z,Complete,7,Bluetooth Speaker,Audio,1,129.99
+57778,2026-12-05T22:04:36.737Z,Complete,4,Noise-Cancelling Headphones,Audio,1,349.99
+17317,2026-12-05T22:04:42.837Z,Complete,6,Smartwatch,Wearables,1,299.99
+77800,2026-12-05T22:04:48.900Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+77800,2026-12-05T22:04:48.900Z,Complete,8,Game Console,Gaming,2,649.99
+77800,2026-12-05T22:04:48.900Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+80990,2026-12-05T22:04:55.088Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+80990,2026-12-05T22:04:55.088Z,Complete,8,Game Console,Gaming,1,649.99
+80990,2026-12-05T22:04:55.088Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+93349,2026-12-05T22:05:01.286Z,Complete,8,Game Console,Gaming,1,649.99
+93349,2026-12-05T22:05:01.286Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+93349,2026-12-05T22:05:01.286Z,Complete,5,11-inch Tablet,Computers,1,449.99
+42318,2026-12-05T22:05:07.403Z,Complete,5,11-inch Tablet,Computers,1,449.99
+42318,2026-12-05T22:05:07.403Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+42318,2026-12-05T22:05:07.403Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+81494,2026-12-05T22:05:13.501Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+81494,2026-12-05T22:05:13.501Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+81494,2026-12-05T22:05:13.501Z,Complete,6,Smartwatch,Wearables,1,299.99
+68450,2026-12-05T22:05:19.637Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+97831,2026-12-05T22:05:25.787Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+97831,2026-12-05T22:05:25.787Z,Complete,5,11-inch Tablet,Computers,2,449.99
+97831,2026-12-05T22:05:25.787Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+40498,2026-12-05T22:05:31.900Z,Complete,6,Smartwatch,Wearables,1,299.99
+40498,2026-12-05T22:05:31.900Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+40498,2026-12-05T22:05:31.900Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+35358,2026-12-05T22:05:38.001Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+35358,2026-12-05T22:05:38.001Z,Complete,8,Game Console,Gaming,1,649.99
+35358,2026-12-05T22:05:38.001Z,Complete,6,Smartwatch,Wearables,1,299.99
+42612,2026-12-05T22:05:44.103Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+42612,2026-12-05T22:05:44.103Z,Complete,8,Game Console,Gaming,1,649.99
+42612,2026-12-05T22:05:44.103Z,Complete,5,11-inch Tablet,Computers,1,449.99
+19967,2026-12-05T22:05:50.287Z,Complete,8,Game Console,Gaming,2,649.99
+19967,2026-12-05T22:05:50.287Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+37707,2026-12-05T22:05:56.400Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+65141,2026-12-05T22:06:02.637Z,Complete,8,Game Console,Gaming,1,649.99
+65141,2026-12-05T22:06:02.637Z,Complete,5,11-inch Tablet,Computers,1,449.99
+65141,2026-12-05T22:06:02.637Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+87988,2026-12-05T22:06:08.787Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+87988,2026-12-05T22:06:08.787Z,Complete,5,11-inch Tablet,Computers,1,449.99
+31988,2026-12-05T22:06:14.937Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+25606,2026-12-05T22:06:21.037Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+25606,2026-12-05T22:06:21.037Z,Complete,5,11-inch Tablet,Computers,2,449.99
+70413,2026-12-05T22:06:27.186Z,Complete,6,Smartwatch,Wearables,2,299.99
+70413,2026-12-05T22:06:27.186Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+95568,2026-12-05T22:06:33.387Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+95568,2026-12-05T22:06:33.387Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+95568,2026-12-05T22:06:33.387Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+2750,2026-12-05T22:06:39.587Z,Complete,8,Game Console,Gaming,1,649.99
+42074,2026-12-05T22:06:45.787Z,Complete,5,11-inch Tablet,Computers,1,449.99
+74478,2026-12-05T22:06:51.937Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+74478,2026-12-05T22:06:51.937Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+54606,2026-12-05T22:06:58.037Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+54606,2026-12-05T22:06:58.037Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+54606,2026-12-05T22:06:58.037Z,Complete,7,Bluetooth Speaker,Audio,1,129.99
+7660,2026-12-05T22:07:04.187Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+7660,2026-12-05T22:07:04.187Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+67017,2026-12-05T22:07:10.304Z,Complete,8,Game Console,Gaming,1,649.99
+67017,2026-12-05T22:07:10.304Z,Complete,6,Smartwatch,Wearables,1,299.99
+48800,2026-12-05T22:07:16.440Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+48800,2026-12-05T22:07:16.440Z,Complete,5,11-inch Tablet,Computers,2,449.99
+47115,2026-12-05T22:07:22.503Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+47115,2026-12-05T22:07:22.503Z,Complete,5,11-inch Tablet,Computers,1,449.99
+47115,2026-12-05T22:07:22.503Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+26653,2026-12-05T22:07:28.608Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+37042,2026-12-05T22:07:34.786Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+37042,2026-12-05T22:07:34.786Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+37042,2026-12-05T22:07:34.786Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+1463,2026-12-05T22:07:40.902Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+1463,2026-12-05T22:07:40.902Z,Complete,5,11-inch Tablet,Computers,1,449.99
+1463,2026-12-05T22:07:40.902Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+36825,2026-12-05T22:07:47.001Z,Complete,6,Smartwatch,Wearables,2,299.99
+45545,2026-12-05T22:07:53.099Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+45545,2026-12-05T22:07:53.099Z,Complete,8,Game Console,Gaming,2,649.99
+45545,2026-12-05T22:07:53.099Z,Complete,4,Noise-Cancelling Headphones,Audio,1,349.99
+80997,2026-12-05T22:07:59.201Z,Complete,6,Smartwatch,Wearables,2,299.99
+39405,2026-12-05T22:08:05.299Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+2679,2026-12-05T22:08:11.487Z,Complete,1,15-inch Laptop,Computers,1,1099.99
+2679,2026-12-05T22:08:11.487Z,Complete,8,Game Console,Gaming,2,649.99
+16849,2026-12-05T22:08:17.686Z,Complete,7,Bluetooth Speaker,Audio,1,129.99
+16849,2026-12-05T22:08:17.686Z,Complete,8,Game Console,Gaming,1,649.99
+16849,2026-12-05T22:08:17.686Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+92100,2026-12-05T22:08:23.799Z,Complete,6,Smartwatch,Wearables,1,299.99
+92100,2026-12-05T22:08:23.799Z,Complete,5,11-inch Tablet,Computers,2,449.99
+92100,2026-12-05T22:08:23.799Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+27550,2026-12-05T22:08:29.986Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+77674,2026-12-05T22:08:36.289Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+34779,2026-12-05T22:08:42.537Z,Complete,8,Game Console,Gaming,1,649.99
+27971,2026-12-05T22:08:48.675Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+27971,2026-12-05T22:08:48.675Z,Complete,5,11-inch Tablet,Computers,1,449.99
+7689,2026-12-05T22:08:54.777Z,Complete,5,11-inch Tablet,Computers,2,449.99
+7689,2026-12-05T22:08:54.777Z,Complete,6,Smartwatch,Wearables,2,299.99
+7689,2026-12-05T22:08:54.777Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+82104,2026-12-05T22:09:00.875Z,Complete,7,Bluetooth Speaker,Audio,1,129.99
+78744,2026-12-05T22:09:07.037Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+39542,2026-12-05T22:09:13.167Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+39542,2026-12-05T22:09:13.167Z,Complete,8,Game Console,Gaming,2,649.99
+65906,2026-12-05T22:09:19.340Z,Complete,6,Smartwatch,Wearables,2,299.99
+65906,2026-12-05T22:09:19.340Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+93935,2026-12-05T22:09:25.397Z,Complete,5,11-inch Tablet,Computers,2,449.99
+89286,2026-12-05T22:09:31.538Z,Complete,8,Game Console,Gaming,2,649.99
+89286,2026-12-05T22:09:31.538Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+69953,2026-12-05T22:09:37.686Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+69953,2026-12-05T22:09:37.686Z,Complete,6,Smartwatch,Wearables,1,299.99
+69953,2026-12-05T22:09:37.686Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+18818,2026-12-05T22:09:43.887Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+18818,2026-12-05T22:09:43.887Z,Complete,8,Game Console,Gaming,1,649.99
+18818,2026-12-05T22:09:43.887Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+38656,2026-12-05T22:09:50.096Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+38656,2026-12-05T22:09:50.096Z,Complete,6,Smartwatch,Wearables,2,299.99
+91423,2026-12-05T22:09:56.287Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+91423,2026-12-05T22:09:56.287Z,Complete,8,Game Console,Gaming,1,649.99
+50362,2026-12-05T22:10:02.486Z,Complete,6,Smartwatch,Wearables,2,299.99
+50362,2026-12-05T22:10:02.486Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+50362,2026-12-05T22:10:02.486Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+15630,2026-12-05T22:10:08.599Z,Complete,6,Smartwatch,Wearables,2,299.99
+15630,2026-12-05T22:10:08.599Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+20515,2026-12-05T22:10:14.699Z,Complete,6,Smartwatch,Wearables,2,299.99
+82488,2026-12-05T22:10:20.797Z,Complete,5,11-inch Tablet,Computers,1,449.99
+82488,2026-12-05T22:10:20.797Z,Complete,6,Smartwatch,Wearables,1,299.99
+82488,2026-12-05T22:10:20.797Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+4945,2026-12-05T22:10:26.898Z,Complete,4,Noise-Cancelling Headphones,Audio,1,349.99
+63437,2026-12-05T22:10:33.038Z,Complete,5,11-inch Tablet,Computers,1,449.99
+57645,2026-12-05T22:10:39.138Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+57645,2026-12-05T22:10:39.138Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+57645,2026-12-05T22:10:39.138Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+71588,2026-12-05T22:10:45.201Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+17257,2026-12-05T22:10:51.299Z,Complete,8,Game Console,Gaming,1,649.99
+17257,2026-12-05T22:10:51.299Z,Complete,4,Noise-Cancelling Headphones,Audio,1,349.99
+1237,2026-12-05T22:10:57.439Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+1237,2026-12-05T22:10:57.439Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+1237,2026-12-05T22:10:57.439Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+93638,2026-12-05T22:11:03.504Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+93638,2026-12-05T22:11:03.504Z,Complete,5,11-inch Tablet,Computers,1,449.99
+6258,2026-12-05T22:11:09.600Z,Complete,8,Game Console,Gaming,1,649.99
+6258,2026-12-05T22:11:09.600Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+24612,2026-12-05T22:11:15.698Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+26775,2026-12-05T22:11:21.837Z,Complete,1,15-inch Laptop,Computers,2,1099.99
+86164,2026-12-05T22:11:27.986Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+6460,2026-12-05T22:11:34.186Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+6460,2026-12-05T22:11:34.186Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+6460,2026-12-05T22:11:34.186Z,Complete,2,55-inch 4K TV,TV and Home Theatre,2,649.99
+38034,2026-12-05T22:11:40.386Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+38034,2026-12-05T22:11:40.386Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+38034,2026-12-05T22:11:40.386Z,Complete,5,11-inch Tablet,Computers,1,449.99
+50479,2026-12-05T22:11:46.587Z,Complete,9,Mirrorless Camera,Cameras,1,999.99
+50479,2026-12-05T22:11:46.587Z,Complete,6,Smartwatch,Wearables,1,299.99
+50479,2026-12-05T22:11:46.587Z,Complete,5,11-inch Tablet,Computers,1,449.99
+49865,2026-12-05T22:11:52.786Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+1573,2026-12-05T22:11:58.887Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+1573,2026-12-05T22:11:58.887Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+79404,2026-12-05T22:12:05.196Z,Complete,4,Noise-Cancelling Headphones,Audio,2,349.99
+79404,2026-12-05T22:12:05.196Z,Complete,5,11-inch Tablet,Computers,2,449.99
+79404,2026-12-05T22:12:05.196Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+95937,2026-12-05T22:12:11.296Z,Complete,7,Bluetooth Speaker,Audio,2,129.99
+95937,2026-12-05T22:12:11.296Z,Complete,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+28485,2026-12-05T22:12:17.397Z,Complete,3,Smartphone 128 GB,Phones,2,799.99
+81345,2026-12-05T22:12:23.586Z,Complete,6,Smartwatch,Wearables,1,299.99
+81345,2026-12-05T22:12:23.586Z,Complete,3,Smartphone 128 GB,Phones,1,799.99
+63507,2026-12-05T22:12:29.786Z,Complete,8,Game Console,Gaming,1,649.99
+63507,2026-12-05T22:12:29.786Z,Complete,9,Mirrorless Camera,Cameras,2,999.99
+63507,2026-12-05T22:12:29.786Z,Complete,6,Smartwatch,Wearables,2,299.99
+85761,2026-12-05T22:12:35.818Z,Complete,8,Game Console,Gaming,1,649.99
+20457,2026-12-05T22:12:41.900Z,Pending,7,Bluetooth Speaker,Audio,2,129.99
+20457,2026-12-05T22:12:41.900Z,Pending,2,55-inch 4K TV,TV and Home Theatre,1,649.99
+20457,2026-12-05T22:12:41.900Z,Pending,4,Noise-Cancelling Headphones,Audio,2,349.99
+95389,2026-12-05T22:12:48.037Z,Pending,9,Mirrorless Camera,Cameras,2,999.99
