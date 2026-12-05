@@ -26,22 +26,22 @@ Azure services:
 Four chains, following the step numbers in the diagram:
 
 - **Customer**
-  - (1) store-front → order-service: `POST /order`
-  - (2) order-service → Service Bus queue `orders`: AMQP send
+  - (1) store-front → `POST /order` → order-service
+  - (2) order-service → AMQP send → Service Bus queue `orders`
 - **Employee**
-  - (3) Service Bus → makeline-service: AMQP receive
-  - (4) makeline-service → Cosmos DB: `CreateItem`, status Pending
-  - (5) makeline-service → store-admin: `GET /order/fetch`, the order list
-  - (6) store-admin → makeline-service: `PUT /order`, the employee completes an order
-  - (7) makeline-service → Cosmos DB: `PatchItem`, status Complete
+  - (3) Service Bus → AMQP receive → makeline-service
+  - (4) makeline-service → `CreateItem` (Pending) → Cosmos DB
+  - (5) makeline-service → `GET /order/fetch` → store-admin
+  - (6) store-admin → `PUT /order` → makeline-service
+  - (7) makeline-service → `PatchItem` (Complete) → Cosmos DB
 - **Store manager**
-  - (8) Cosmos DB → Data Explorer: `.set-or-replace`
-  - (9) Data Explorer → store manager: the revenue KQL query
+  - (8) Cosmos DB → `.set-or-replace` → Data Explorer
+  - (9) Data Explorer → KQL query → store manager
 - **Developer**
-  - (10) developer → GitHub Actions: `git push`, then build and test
-  - (11) GitHub Actions → Docker Hub: `docker push`
-  - (12) GitHub Actions → AKS: `kubectl set image`
-  - (13) Docker Hub → AKS: image pull
+  - (10) developer → `git push` → GitHub Actions
+  - (11) GitHub Actions → `docker push` → Docker Hub
+  - (12) GitHub Actions → `kubectl set image` → AKS
+  - (13) Docker Hub → image pull → AKS
 
 Configuration:
 
