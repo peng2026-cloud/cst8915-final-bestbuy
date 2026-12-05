@@ -115,15 +115,15 @@ edge(cosmos, adx, num(6, "export"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
 edge(manager, adx, num(7, "query"), exit=(1, 0.5), entry=(0, 0.5), at=0.55)
 
 # Delivery flow
-edge(dev, gha, frame("git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, hub, frame("push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, frame("kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
-edge(hub, aks, frame("pull image"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
+edge(dev, gha, num(8, "git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, hub, num(9, "push image"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
+edge(gha, aks, num(10, "kubectl set image"), exit=(0.5, 1), entry=(round((415 - 260) / 600, 4), 0), color=CICD, at=-0.2)
+edge(hub, aks, num(11, "pull image"), exit=(0.5, 1), entry=(round((805 - 260) / 600, 4), 0), color=CICD, dashed=True, at=-0.2)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
-legend_line(110, 957, "order flow (numbered steps)")
-legend_line(470, 957, "build and deploy", color=CICD)
+legend_line(110, 957, "steps 1 to 7: customer, employee and manager")
+legend_line(560, 957, "steps 8 to 11: developer (build and deploy)", color=CICD, w=380)
 
 L.save("architecture", W, H)
 shutil.move(os.path.join(DOCS, "figures", "architecture.png"), os.path.join(DOCS, "architecture.png"))
