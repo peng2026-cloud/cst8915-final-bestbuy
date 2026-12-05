@@ -1,8 +1,11 @@
 # A Cloud-Native Store for Best Buy
 
-| Course | Project | Student | Student number |
-|---|---|---|---|
-| CST8915 Full-stack Cloud-native Development | Final Project | Peng Wang | 041107730 |
+| Item | Detail |
+|---|---|
+| Course | CST8915 Full-stack Cloud-native Development |
+| Project | Final Project |
+| Student | Peng Wang |
+| Student number | 041107730 |
 
 Who uses the store:
 
