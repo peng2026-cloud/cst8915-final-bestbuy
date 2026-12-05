@@ -40,11 +40,11 @@ def num(n, label):
             f"<span style='display:inline-block;height:26px;'></span></span>")
 
 
-def edge(src, dst, label="", exit=None, entry=None, points=None, color="#333333", at=0, dashed=False):
+def edge(src, dst, label="", exit=None, entry=None, points=None, color="#333333", at=0, dashed=False, jump=False):
     i = L.nid()
     style = (f"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;"
              f"strokeColor={color};fontSize=14;fontFamily={FONT};fontColor=#000000;labelBackgroundColor=none;"
-             f"{'dashed=1;' if dashed else ''}")
+             f"{'dashed=1;' if dashed else ''}{'jumpStyle=arc;jumpSize=14;' if jump else ''}")
     if exit:
         style += f"exitX={exit[0]};exitY={exit[1]};exitDx=0;exitDy=0;"
     if entry:
@@ -70,36 +70,36 @@ def pod(name, x, y):
     return add(name, POD, x, y, 170, 50)
 
 
-W, H = 1830, 975
+W, H = 1540, 975
 
 # Top row: delivery (outside Azure)
 dev = icon("identity/Users", "<b>Developer</b>", 70, -40, lh=24)
-gha = add("GitHub Actions", EXT, 480, -33, 170, 50)
-hub = add("Docker Hub", EXT, 1060, -33, 170, 50)
+gha = add("GitHub Actions", EXT, 330, -33, 170, 50)
+hub = add("Docker Hub", EXT, 720, -33, 170, 50)
 
-# Azure and the AKS cluster: column L = ai-service, M = store-front, product, store-admin, R = order side
-group_azure = add("Microsoft Azure", AZURE, 230, 170, 1560, 760)
-AKS_X, AKS_W = 260, 1080
+# Azure and the AKS cluster: left column = store-front, product, store-admin; right column = order side and ai-service
+group_azure = add("Microsoft Azure", AZURE, 230, 170, 1060, 760)
+AKS_X, AKS_W = 260, 600
 aks = add("AKS cluster", AKS, AKS_X, 210, AKS_W, 600)
 
-ai = add("ai-service", POD, 470, 450, 150, 50)
-front = pod("store-front", 790, 320)
-product = pod("product-service", 790, 450)
-admin = pod("store-admin", 790, 580)
-vcust = pod("virtual-customer", 1130, 230)
-order = pod("order-service", 1130, 320)
-make = pod("makeline-service", 1130, 580)
-vwork = pod("virtual-worker", 1130, 720)
+front = pod("store-front", 300, 320)
+product = pod("product-service", 300, 450)
+admin = pod("store-admin", 300, 580)
+vcust = pod("virtual-customer", 640, 230)
+order = pod("order-service", 640, 320)
+ai = pod("ai-service", 640, 450)
+make = pod("makeline-service", 640, 580)
+vwork = pod("virtual-worker", 640, 720)
 
-sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 1490, 313, pos="right", lw=200)
-cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 1490, 573, pos="right", lw=200)
-adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 1490, 840, pos="right", lw=200)
+sb = icon("integration/Service_Bus", "<b>Service Bus</b><br>queue orders", 1000, 313, pos="right", lw=200)
+cosmos = icon("databases/Azure_Cosmos_DB", "<b>Cosmos DB</b><br>orderdb, orders", 1000, 573, pos="right", lw=200)
+adx = icon("databases/Azure_Data_Explorer_Clusters", "<b>Data Explorer</b><br>free cluster", 1000, 840, pos="right", lw=200)
 
-# People on the left, OpenAI (api.openai.com, not Azure) outside Azure
+# People on the left; OpenAI (api.openai.com, not Azure) outside Azure on the right
 customer = icon("identity/Users", "<b>Customer</b>", 70, 313, lh=24)
-openai = add("OpenAI API", EXT, 20, 450, 140, 50)
 employee = icon("identity/Users", "<b>Employee</b>", 70, 573, lh=24)
 manager = icon("identity/Users", "<b>Store manager</b>", 70, 840, lh=24, lw=140)
+openai = add("OpenAI API", EXT, 1330, 450, 140, 50)
 
 # Order flow
 edge(customer, front, entry=(0, 0.5))
@@ -107,34 +107,32 @@ edge(employee, admin, entry=(0, 0.5))
 edge(front, order, num(1, "POST /order"), exit=(1, 0.5), entry=(0, 0.5))
 edge(vcust, order, exit=(0.5, 1), entry=(0.5, 0))
 edge(order, sb, num(2, "AMQP send"), exit=(1, 0.5), entry=(0, 0.5), at=0.3)
-edge(sb, make, num(3, "AMQP receive"), dashed=True, exit=(0.5, 1), entry=(0.8, 0), points=[(1522, 540), (1266, 540)], at=-0.65)
+edge(sb, make, num(3, "AMQP receive"), exit=(0.5, 1), entry=(0.8, 0), points=[(1032, 540), (776, 540)], at=0.12)
 edge(make, cosmos, num((4, 7), "CreateItem<br>PatchItem"), exit=(1, 0.7), entry=(0, 0.66), at=0.3)
 edge(admin, make, num(6, "PUT /order"), exit=(1, 0.5), entry=(0, 0.5))
-edge(make, admin, num(5, "GET /order/fetch"), exit=(0.2, 1), entry=(0.8, 1), points=[(1164, 688), (926, 688)], dashed=True)
+edge(make, admin, num(5, "GET /order/fetch"), exit=(0.2, 1), entry=(0.8, 1), points=[(674, 688), (436, 688)])
 edge(vwork, make, exit=(0.5, 0), entry=(0.5, 1))
 
 # Products and AI text: store-admin calls product-service, which forwards AI requests to ai-service
-edge(product, front, frame("GET /products"), exit=(0.5, 0), entry=(0.5, 1), dashed=True)
+edge(product, front, frame("GET /products"), exit=(0.5, 0), entry=(0.5, 1))
 edge(admin, product, frame("POST, PUT /product<br>POST /ai/generate"), exit=(0.5, 0), entry=(0.5, 1))
-edge(product, ai, frame("POST /generate"), exit=(0, 0.5), entry=(1, 0.5))
-edge(ai, openai, frame("POST /chat/completions"), exit=(0, 0.5), entry=(1, 0.5), at=-0.32)
+edge(product, ai, frame("POST /generate"), exit=(1, 0.5), entry=(0, 0.5))
+edge(ai, openai, frame("POST /chat/completions"), exit=(1, 0.5), entry=(0, 0.5), at=0.35, jump=True)
 
 # Analytics
 edge(cosmos, adx, num(8, ".set-or-replace"), exit=(0.5, 1), entry=(0.5, 0), at=0.1)
-edge(adx, manager, num(9, "KQL query"), exit=(0, 0.5), entry=(1, 0.5), dashed=True, at=-0.55)
+edge(adx, manager, num(9, "KQL query"), exit=(0, 0.5), entry=(1, 0.5), at=-0.55)
 
 # Delivery flow
 edge(dev, gha, num(10, "git push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
 edge(gha, hub, num(11, "docker push"), exit=(1, 0.5), entry=(0, 0.5), color=CICD)
-edge(gha, aks, num(12, "kubectl set image"), exit=(0.5, 1), entry=(round((565 - AKS_X) / AKS_W, 4), 0), color=CICD, at=-0.2)
-edge(hub, aks, num(13, "image pull"), exit=(0.5, 1), entry=(round((1145 - AKS_X) / AKS_W, 4), 0), color=CICD, dashed=True, at=-0.2)
+edge(gha, aks, num(12, "kubectl set image"), exit=(0.5, 1), entry=(round((415 - AKS_X) / AKS_W, 4), 0), color=CICD, at=-0.2)
+edge(hub, aks, num(13, "image pull"), exit=(0.5, 1), entry=(round((805 - AKS_X) / AKS_W, 4), 0), color=CICD, at=-0.2)
 
 # Legend
 text("<b>Legend</b>", 30, 945, 80, 24, size=14, align="left")
-legend_line(110, 957, "push: the sender makes the call", w=230)
-legend_line(440, 957, "pull: the receiver makes the call", dashed=True, w=240)
-legend_line(780, 957, "steps 10 to 13: developer", color=CICD, w=200)
-text("Arrows point the way the data moves.", 1250, 945, 300, 24, size=13, align="left")
+legend_line(110, 957, "steps 10 to 13: developer", color=CICD, w=200)
+text("Arrows point the way the data moves.", 420, 945, 300, 24, size=13, align="left")
 
 L.save("architecture", W, H)
 shutil.move(os.path.join(DOCS, "figures", "architecture.png"), os.path.join(DOCS, "architecture.png"))
