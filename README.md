@@ -115,45 +115,38 @@ Configuration:
 
 | # | Service | Choice | Why | Source |
 |---|---|---|---|---|
-| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month before real customers use the store</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
+| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
 | 2 | Service Bus | Basic, one queue | <ul><li>one queue is enough and Basic supports queues only</li><li>Standard adds topics and duplicate detection</li></ul> | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
 | 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month</li><li>serverless has no free tier</li></ul> | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-| 4 | Data Explorer | Free cluster | <ul><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid cluster costs 374.12 CAD a month</li></ul> | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| 4 | Data Explorer | Free cluster | <ul><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575))</li></ul> | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
 Assumptions:
 
 - Region: Canada Central
-- Prices: CAD list prices before credits, 2026-12-05 (Microsoft, 2026b)
+- Prices: CAD list prices before credits, Azure Retail Prices API, 2026-12-05 (Microsoft, 2026b)
 - Usage: 730 hours a month; 3 Service Bus operations per order; 1 GB in Cosmos DB; 10 GB through the Load Balancer
 
-| # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) | Source |
-|---|---|---|---|---:|---|
-| 1 | AKS control plane | Free tier, no uptime SLA | 730 h | 0.00 | Microsoft, 2026d, “AKS pricing tiers comparison” section, table |
-| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 | Microsoft, 2026b, meter “E2s v3” |
-| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 | Microsoft, 2026b, meter “D2s v3” |
-| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 | Microsoft, 2026b, meter “P10 LRS Disk” |
-| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 | Microsoft, 2026b, meters “Standard Included LB Rules and Outbound Rules”, “Standard Data Processed” |
-| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | Microsoft, 2026b, meter “Standard IPv4 Static Public IP” |
-| 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | Microsoft, 2026b, meter “Basic Messaging Operations” |
-| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | Microsoft, 2026b, meters “100 RU/s”, “Data Stored” |
-| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3 |
-| | **Total** | | | **548.38** | |
+| # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) |
+|---|---|---|---|---:|
+| 1 | AKS control plane | Free tier | free | 0.00 |
+| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 |
+| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 |
+| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 |
+| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 |
+| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 |
+| 7 | Azure Service Bus | Basic tier | 0.03 M operations x 0.0716/M | < 0.01 |
+| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 |
+| 9 | Azure Data Explorer | Free cluster | free | 0.00 |
+| | **Total** | | | **548.38** |
 
 - The nodes and their disks are 86% of the bill.
 - The order volume barely moves the bill: 10,000 orders a month is about 14 orders an hour.
 
-| # | Option | Calculation (CAD) | Change per month (CAD) | Source |
-|---|---|---|---:|---|
-| 1 | AKS Standard tier (uptime SLA) | 730 h x 0.1431/h | +104.46 | Microsoft, 2026b, meter “Standard Uptime SLA” |
-| 2 | Cosmos DB free tier discount (first 1000 RU/s and 25 GB) | applies to one account per subscription | -37.19 | Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1 |
-| 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | Microsoft, 2026b, meters “E2s v3”, “P10 LRS Disk” |
-| 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | Microsoft, 2026b, meters “E2a v4/E2as v4”, “Standard Engine Cluster Markup” |
-
 ## 5. Business analytics
 
-Question: which product category brings in the most revenue?
+Manager Question: which product category brings in the most revenue?
 
 - **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
   - paste:
