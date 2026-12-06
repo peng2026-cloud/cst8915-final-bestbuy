@@ -169,11 +169,6 @@ Assumptions:
 | 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | [Microsoft, 2026b, meters “E2s v3”, “P10 LRS Disk”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 | 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | [Microsoft, 2026b, meters “E2a v4/E2as v4”, “Standard Engine Cluster Markup”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 
-Recommendation for a pilot:
-
-- Take the table total with options 1, 2 and 3: 548.38 + 104.46 - 37.19 - 180.79 = 434.86 CAD per month.
-- This gives an uptime SLA, and two nodes so that one can be upgraded while the other serves.
-
 ## 5. Business analytics
 
 Question:
