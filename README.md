@@ -23,25 +23,25 @@ Azure services:
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
 
-Four chains, following the step numbers in the diagram:
+Four chains, following the step numbers in the diagram. Each action is written as a verb and its object; the label from the diagram follows in brackets.
 
 - **Customer**
-  - (1) store-front → `POST /order` → order-service
-  - (2) order-service → AMQP send → Service Bus queue `orders`
+  - (1) store-front → send order (`POST /order`) → order-service
+  - (2) order-service → queue order (AMQP send) → Service Bus queue `orders`
 - **Employee**
-  - (3) Service Bus → AMQP receive → makeline-service
-  - (4) makeline-service → `CreateItem` (Pending) → Cosmos DB
-  - (5) makeline-service → `GET /order/fetch` → store-admin
-  - (6) store-admin → `PUT /order` → makeline-service
-  - (7) makeline-service → `PatchItem` (Complete) → Cosmos DB
+  - (3) Service Bus → deliver order (AMQP receive) → makeline-service
+  - (4) makeline-service → save order as Pending (`CreateItem`) → Cosmos DB
+  - (5) makeline-service → return orders (`GET /order/fetch`) → store-admin
+  - (6) store-admin → complete order (`PUT /order`) → makeline-service
+  - (7) makeline-service → update order to Complete (`PatchItem`) → Cosmos DB
 - **Store manager**
-  - (8) Cosmos DB → `.set-or-replace` → Data Explorer
-  - (9) Data Explorer → KQL query → store manager
+  - (8) Cosmos DB → copy orders (`.set-or-replace`) → Data Explorer
+  - (9) Data Explorer → return revenue by category (KQL query) → store manager
 - **Developer**
-  - (10) developer → `git push` → GitHub Actions
-  - (11) GitHub Actions → `docker push` → Docker Hub
-  - (12) GitHub Actions → `kubectl set image` → AKS
-  - (13) Docker Hub → image pull → AKS
+  - (10) developer → push code (`git push`) → GitHub Actions
+  - (11) GitHub Actions → push image (`docker push`) → Docker Hub
+  - (12) GitHub Actions → update deployment (`kubectl set image`) → AKS
+  - (13) Docker Hub → send image (image pull) → AKS
 
 Configuration:
 
