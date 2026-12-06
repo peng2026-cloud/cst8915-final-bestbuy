@@ -21,7 +21,13 @@ Azure services:
 
 ### 2.1 Order demo
 
-Before recording: virtual-customer and virtual-worker run at 0 replicas, and the Orders page of store-admin stays closed until the order is in the queue, because opening it takes the order from the queue. Open store-admin from its home page and click **Orders**; loading `/orders` directly returns a 404 from order-service, because the nginx rule for `/order` also matches `/orders`.
+Before recording:
+
+- Scale the simulators to 0: `kubectl scale deploy virtual-customer virtual-worker --replicas=0`.
+- Keep the store-admin **Orders** page closed until the queue shows Active = 1.
+- Open store-admin at its home page, then click **Orders**; do not type or refresh `/orders`.
+
+Demo:
 
 - **Terminal:** run `kubectl get pods` → the six services run on AKS.
 
