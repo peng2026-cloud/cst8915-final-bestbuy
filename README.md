@@ -205,45 +205,29 @@ Question:
 
 Data:
 
-- The orders that the running store wrote to Cosmos DB.
-- [analytics/export_orders.py](analytics/export_orders.py) turns each order into one row per product and maps the product to its category.
-- It writes [analytics/order_lines.csv](analytics/order_lines.csv) and the command [analytics/ingest_order_lines.kql](analytics/ingest_order_lines.kql).
-- That command uses `.set-or-replace`, where the "data replaces the data in the table" ([Microsoft, 2026f, “Ingest from query” section, table](https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer#:~:text=Data%20replaces%20the%20data%20in%20the%20table)), so loading again never counts an order twice.
+- [export_orders.py](analytics/export_orders.py) reads the orders from Cosmos DB and writes one row per product with its category.
+- [ingest_order_lines.kql](analytics/ingest_order_lines.kql) loads the rows into the Data Explorer table `OrderLines` with `.set-or-replace`, where the "data replaces the data in the table" ([Microsoft, 2026f, “Ingest from query” section, table](https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer#:~:text=Data%20replaces%20the%20data%20in%20the%20table)).
 
-Query ([analytics/revenue_by_category.kql](analytics/revenue_by_category.kql)):
+Answer ([revenue_by_category.kql](analytics/revenue_by_category.kql)), for the orders up to 2026-12-05 22:12:48 UTC:
 
-```kusto
-OrderLines
-| summarize Orders = dcount(OrderId), Units = sum(Quantity), Revenue = round(sum(Quantity * UnitPrice), 2) by Category
-| order by Revenue desc
-```
-
-Result, for the orders up to 2026-12-05 22:12:48 UTC:
-
-| Category | Orders | Units | Revenue (CAD) | Source |
-|---|---:|---:|---:|---|
-| Computers | 33 | 53 | 36,199.47 | revenue query in Data Explorer |
-| Cameras | 18 | 30 | 29,999.70 | revenue query in Data Explorer |
-| Phones | 22 | 35 | 27,999.65 | revenue query in Data Explorer |
-| TV and Home Theatre | 24 | 31 | 20,149.69 | revenue query in Data Explorer |
-| Gaming | 22 | 28 | 18,199.72 | revenue query in Data Explorer |
-| Audio | 32 | 63 | 15,889.37 | revenue query in Data Explorer |
-| Wearables | 23 | 33 | 9,899.67 | revenue query in Data Explorer |
+| Category | Orders | Units | Revenue (CAD) |
+|---|---:|---:|---:|
+| Computers | 33 | 53 | 36,199.47 |
+| Cameras | 18 | 30 | 29,999.70 |
+| Phones | 22 | 35 | 27,999.65 |
+| TV and Home Theatre | 24 | 31 | 20,149.69 |
+| Gaming | 22 | 28 | 18,199.72 |
+| Audio | 32 | 63 | 15,889.37 |
+| Wearables | 23 | 33 | 9,899.67 |
 
 - Computers (laptops and tablets) earn the most.
-- Audio sells the most units but ranks sixth in revenue, because headphones and speakers are cheaper.
+- Audio sells the most units but ranks sixth, because headphones and speakers are cheaper.
 
-How I know the result is correct:
+Proof:
 
-| # | Check | Computed by | Orders | Revenue (CAD) | Source |
-|---|---|---|---:|---:|---|
-| 1 | Data Explorer totals | Kusto | 90 | 158,337.27 | second query in [revenue_by_category.kql](analytics/revenue_by_category.kql) |
-| 2 | Totals from the exported rows | Python | 90 | 158,337.27 | [export_orders.py](analytics/export_orders.py) |
-| 3 | `COUNT(1)` and `SUM(i.quantity * i.price)` over the same time window | Cosmos DB itself | 90 | 158,337.27 | [verify_cosmos.py](analytics/verify_cosmos.py) |
-
-- The per-category revenue from Python matches the Kusto result line by line.
-- Cosmos DB computes the Computers revenue itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): 36,199.47, the same as Kusto.
-- Revenue uses the price stored with each order, and every order uses the catalog price, so a category's revenue can also be checked by hand: Cameras is one product at 999.99, and 30 units x 999.99 = 29,999.70.
+- Cosmos DB computes the Computers revenue itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): 36,199.47, the same as Data Explorer.
+- Python computes every category from the export ([export_orders.py](analytics/export_orders.py)) and matches Data Explorer line by line.
+- Data Explorer, Python and Cosmos DB ([verify_cosmos.py](analytics/verify_cosmos.py)) all count 90 orders and 158,337.27 CAD.
 
 ## 6. Deployment instructions
 
