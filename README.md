@@ -113,12 +113,12 @@ Configuration:
 
 ### 4.1 Azure service choices
 
-| # | Service | Choice | Why | Source |
-|---|---|---|---|---|
-| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
-| 2 | Service Bus | Basic, one queue | <ul><li>one queue is enough and Basic supports queues only</li><li>Standard adds topics and duplicate detection</li></ul> | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
-| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month</li><li>serverless has no free tier</li></ul> | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-| 4 | Data Explorer | Free cluster | <ul><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575))</li></ul> | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| # | Service | Alternative considered | Choice | Why | Source |
+|---|---|---|---|---|---|
+| 1 | AKS | none: the handout requires AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
+| 2 | Service Bus | Azure Storage queues | Basic, one queue | <ul><li>the starter code already supports Service Bus over AMQP, and failed orders can go to a dead-letter queue (section 9)</li><li>one queue is enough and Basic supports queues only</li><li>Standard adds topics and duplicate detection</li></ul> | [Microsoft, 2026h, “Dead-lettering” section, para. 1](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview#:~:text=called%20a%20dead%2Dletter%20queue); [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
+| 3 | Cosmos DB | Azure SQL Database | 400 RU/s provisioned, free tier on | <ul><li>an order is one JSON document with a nested items list, so it needs no second table</li><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month</li><li>serverless has no free tier</li></ul> | [Microsoft, 2026e, “Document data stores” section, para. 1](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=semi%2Dstructured%20documents%2C%20often%20in%20JSON%20format); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
+| 4 | Data Explorer | Azure Synapse Analytics | Free cluster | <ul><li>it queries the raw order lines without a curated star schema; Synapse is built for enterprise data warehouses</li><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575))</li></ul> | [Microsoft, 2026g, “When should you use Azure Data Explorer?” section, list item 3](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema); [Microsoft, 2026i, para. 1](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=enterprise%20analytics%20service); [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
@@ -146,9 +146,11 @@ Assumptions:
 
 ## 5. Business analytics
 
-Manager Question: which product category brings in the most revenue?
-
-- **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
+- Manager Question: which product category brings in the most revenue?
+- Answer
+  - **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
+  - click in the query editor
+  - press **Ctrl+A**
   - paste:
 
     ```kql
@@ -156,19 +158,22 @@ Manager Question: which product category brings in the most revenue?
     ```
 
   - click **Run**
-  - check: Computers is first, 36,199.47 CAD
+  - check: Computers is the first row, 36,199.47
+  - check: Audio has the most units, 63
 
   ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- **Cosmos DB tab**
+- Proof
+  - **[Open Cosmos DB Data Explorer](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.DocumentDB/databaseAccounts/bestbuy-cosmos-pw/DataExplorerBlade)**
+  - click **orders** under **orderdb**
   - click **New SQL Query**
-  - paste (Computers = products 1 and 5; orders up to the export time):
+  - paste:
 
     ```sql
     SELECT VALUE SUM(i.quantity * i.price) FROM c JOIN i IN c.items WHERE i.productId IN (1, 5) AND c.orderDate <= "2026-12-05T22:12:48.037Z"
     ```
 
   - click **Execute Query**
-  - check: the same 36199.47
+  - check: 36199.47, the same as Computers in Data Explorer
 
   ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
@@ -307,4 +312,12 @@ Microsoft. (2026c). *Azure Service Bus premium messaging tier*. Microsoft Learn.
 
 Microsoft. (2026d). *Cluster management pricing tiers for Azure Kubernetes Service (AKS)*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
 
-Microsoft. (2026e). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
+Microsoft. (2026e). *Understand data models*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
+
+Microsoft. (2026f). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
+
+Microsoft. (2026g). *What is Azure Data Explorer?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
+
+Microsoft. (2026h). *What is Azure Service Bus?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+
+Microsoft. (2026i). *What is Azure Synapse Analytics?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
