@@ -98,7 +98,7 @@ Azure services:
   - check: Audio has the most units, 63
 
   ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- **Question 2: is the answer correct?**
+- **Question 2: are all the orders in Data Explorer?**
   - click in the query editor
   - press **Ctrl+A**
   - paste:
@@ -112,7 +112,10 @@ Azure services:
 
   ![Data Explorer totals](docs/demo/9-totals.png)
   - [open section 5](#5-business-analytics)
-  - check: Kusto, Python and Cosmos DB all give 90 orders and 158,337.27
+  - check: Cosmos DB also gives 90 orders and 158,337.27
+- **Question 3: is each category right?**
+  - in section 5, check: Python gives the same revenue for every category
+  - check: Cameras is one product at 999.99, and 30 x 999.99 = 29,999.70
 
 ## 3. Architecture diagram
 
