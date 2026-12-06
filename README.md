@@ -140,18 +140,15 @@ Configuration:
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
-Region and prices:
-
-- The estimate is for Canada Central, the region a Canadian store would choose. The prototype itself runs in West US on the student subscription.
-- Prices are pay-as-you-go list prices in CAD before any credit, read from the Azure Retail Prices API on 2026-12-05 by [cost/fetch_prices.py](cost/fetch_prices.py) and saved in [cost/prices_canadacentral.json](cost/prices_canadacentral.json) ([Microsoft, 2026b, “Azure Retail Prices overview” section, para. 1](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=get%20retail%20prices%20for%20all%20Azure%20services)).
-
 Assumptions:
 
-- Every resource runs 730 hours a month.
-- Each order costs three Service Bus operations: send, receive and settle.
-- One order is about 1 KB in Cosmos DB, so 10,000 orders take about 10 MB and the bill rounds up to 1 GB.
-- The Load Balancer processes 10 GB a month.
-- ai-service calls the OpenAI API, which is not an Azure service and is left out.
+- Region: Canada Central, where a Canadian store would run; the prototype runs in West US on the student subscription.
+- Prices: pay-as-you-go list prices in CAD before credits, read from the Azure Retail Prices API on 2026-12-05 by [cost/fetch_prices.py](cost/fetch_prices.py) into [cost/prices_canadacentral.json](cost/prices_canadacentral.json) ([Microsoft, 2026b, “Azure Retail Prices overview” section, para. 1](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=get%20retail%20prices%20for%20all%20Azure%20services)).
+- Hours: every resource runs 730 hours a month.
+- Service Bus: three operations per order: send, receive and settle.
+- Cosmos DB: about 1 KB per order, so 10,000 orders take about 10 MB, billed as 1 GB.
+- Load Balancer: 10 GB processed a month.
+- OpenAI API: not an Azure service, left out.
 
 | # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) | Source |
 |---|---|---|---|---:|---|
