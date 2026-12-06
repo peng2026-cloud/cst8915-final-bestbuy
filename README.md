@@ -21,36 +21,61 @@ Azure services:
 
 ### 2.1 Order demo
 
-- **Terminal:** run the command below → the six services are Running (AKS).
+- **Terminal**
+  - run:
 
-  ```powershell
-  kubectl get pods
-  ```
+    ```powershell
+    kubectl get pods
+    ```
+
+  - check: the six services are Running
 
   ![kubectl get pods shows six services running](docs/demo/1-pods.png)
-- **[Open store-front](http://20.237.175.232/)** → click **Add to Cart** under **15-inch Laptop, 16 GB RAM, 512 GB SSD** (1099.99) → click **Add to Cart** under **Smartphone, 128 GB, Unlocked** (799.99) → click **Cart (2)** → click **Checkout** → click **OK**.
+- **[Open store-front](http://20.237.175.232/)**
+  - click **Add to Cart** under **15-inch Laptop, 16 GB RAM, 512 GB SSD** (1099.99)
+  - click **Add to Cart** under **Smartphone, 128 GB, Unlocked** (799.99)
+  - click **Cart (2)**
+  - click **Checkout**
+  - click **OK**
 
   ![store-front cart with two products and the Checkout button](docs/demo/2-cart.png)
-- **[Open the Service Bus queue](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.ServiceBus/namespaces/bestbuy-sb-pw/queues/orders/overview)** → click **Refresh** → Active = 1.
+- **[Open the Service Bus queue](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.ServiceBus/namespaces/bestbuy-sb-pw/queues/orders/overview)**
+  - click **Refresh**
+  - check: Active = 1
 
   ![Service Bus queue orders with one active message](docs/demo/3-queue-1.png)
-- **[Open store-admin](http://168.62.223.95/)** → click **Orders** → the new order is the last row, total 1899.98.
+- **[Open store-admin](http://168.62.223.95/)**
+  - click **Orders**
+  - check: the new order is the last row, total 1899.98
 
   ![store-admin Orders page with the new order](docs/demo/4-orders.png)
-- **Service Bus queue tab** → click **Refresh** → Active = 0.
+- **Service Bus queue tab**
+  - click **Refresh**
+  - check: Active = 0
 
   ![Service Bus queue orders back to zero active messages](docs/demo/4-queue-0.png)
-- **[Open Cosmos DB Data Explorer](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.DocumentDB/databaseAccounts/bestbuy-cosmos-pw/DataExplorerBlade)** → click **orders** under **orderdb** → click **New SQL Query** → paste the query below → click **Execute Query** → `status` 0.
+- **[Open Cosmos DB Data Explorer](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.DocumentDB/databaseAccounts/bestbuy-cosmos-pw/DataExplorerBlade)**
+  - click **orders** under **orderdb**
+  - click **New SQL Query**
+  - paste:
 
-  ```sql
-  SELECT TOP 1 c.orderId, c.status, c.orderDate, c.items FROM c ORDER BY c._ts DESC
-  ```
+    ```sql
+    SELECT TOP 1 c.orderId, c.status, c.orderDate, c.items FROM c ORDER BY c._ts DESC
+    ```
+
+  - click **Execute Query**
+  - check: `status` 0
 
   ![Cosmos DB query result with status 0](docs/demo/5-cosmos-pending.png)
-- **store-admin tab** → click the new order ID → click **Complete Order** → click **OK**.
+- **store-admin tab**
+  - click the new order ID
+  - click **Complete Order**
+  - click **OK**
 
   ![store-admin order detail with the Complete Order button](docs/demo/6-complete-order.png)
-- **Cosmos DB tab** → click **Execute Query** → `status` 2.
+- **Cosmos DB tab**
+  - click **Execute Query**
+  - check: `status` 2
 
   ![Cosmos DB query result with status 2](docs/demo/7-cosmos-complete.png)
 
