@@ -303,7 +303,7 @@ Each pipeline ([.github/workflows/ci_cd.yaml](https://github.com/peng2026-cloud/
 | 5 | virtual-customer | Reads the live catalog and orders one to three real products at catalog prices, instead of random product IDs and prices. | [commit d348a81](https://github.com/peng2026-cloud/virtual-customer-L8/commit/d348a81) |
 | 6 | All eight pipelines | Publish under the release tag from `DOCKER_IMAGE_NAME` (`final`) and allow the first build of a new tag, which has no cached image to pull. | for example [ai-service d99248a](https://github.com/peng2026-cloud/ai-service-L8/commit/d99248a), [virtual-worker dcccf68](https://github.com/peng2026-cloud/virtual-worker-L8/commit/dcccf68) |
 | 7 | Deployment Files | Removed the in-cluster MongoDB and RabbitMQ; order-service and makeline-service now use Service Bus and Cosmos DB through the ConfigMap and the Secret; virtual-customer and virtual-worker run at 600 orders per hour. | [Deployment Files](Deployment%20Files) |
-| 8 | New in this repository | Architecture diagram, cost scripts, analytics export, Kusto queries and the Cosmos DB cross-check, and the pipeline settings script. | [docs](docs), [cost](cost), [analytics](analytics), [scripts](scripts) |
+| 8 | New in this repository | Architecture diagram and demo screenshots, analytics export, Kusto queries and the Cosmos DB checks, and the pipeline settings script. | [docs](docs), [analytics](analytics), [scripts](scripts) |
 
 ## 9. Troubleshooting: orders that disappeared
 
