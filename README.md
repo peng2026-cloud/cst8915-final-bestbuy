@@ -114,37 +114,29 @@ Configuration:
 ### 4.1 Azure service choices
 
 - **AKS**
-  - Choice: Free tier, 1 x Standard_E2s_v3 + 2 x Standard_D2s_v3
-  - Price: 511.19 CAD a month: nodes, disks, load balancer and public IPs, rows 1 to 6 in 4.2
+  - Choice: Free tier, 1 x E2s_v3 + 2 x D2s_v3
+  - Price: 511.19 CAD a month
+  - Why: free cluster management, meant for testing
+  - Trade-off: Standard adds an SLA for 104.46 CAD a month
   - Source: [Microsoft, 2026d](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers)
-  - Role: runs the containers
-  - Why: no charge for cluster management, and the tier is meant for development and testing
-  - Trade-off: Standard adds an uptime SLA for 104.46 CAD a month; switch before real customers use the store
-  - Sizing: 8 deployments, one replica each
-- **Azure Service Bus**
-  - Choice: Basic tier, queue `orders`
-  - Price: < 0.01 CAD a month, row 7 in 4.2
+- **Service Bus**
+  - Choice: Basic, one queue
+  - Price: < 0.01 CAD a month
+  - Why: Basic supports queues only, and one queue is enough
+  - Trade-off: Standard adds topics and duplicate detection
   - Source: [Microsoft, 2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging)
-  - Role: hands orders to fulfilment asynchronously
-  - Why: the store needs one queue, and Basic supports queues only
-  - Trade-off: Standard adds topics and duplicate detection; worth it once a second subscriber, such as email receipts, is added
-  - Sizing: 30,000 operations a month
-- **Azure Cosmos DB for NoSQL**
+- **Cosmos DB**
   - Choice: 400 RU/s provisioned, free tier on
-  - Price: 37.19 CAD a month, row 8 in 4.2; 0 with the free tier discount
+  - Price: 37.19 CAD a month, 0 with the free tier
+  - Why: the free tier covers 1000 RU/s and 25 GB
+  - Trade-off: serverless has no free tier
   - Source: [Microsoft, 2026a](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier)
-  - Role: keeps orders and their status
-  - Why: the free tier covers the first 1000 RU/s and 25 GB, so the database costs nothing
-  - Trade-off: serverless fits light traffic, but the free tier is not available for serverless accounts
-  - Sizing: 400 RU/s, 1 GB
-- **Azure Data Explorer**
+- **Data Explorer**
   - Choice: free cluster
-  - Price: 0.00 CAD, row 9 in 4.2
+  - Price: 0 CAD
+  - Why: free for one year, 100 GB of storage
+  - Trade-off: no SLA; a paid cluster costs 374.12 CAD a month
   - Source: [Microsoft, 2026f](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free)
-  - Role: answers the manager's question
-  - Why: free for one year, and its 100 GB of storage is far more than the 16 KB of order lines
-  - Trade-off: no SLA; a paid Dev(No SLA) cluster costs 374.12 CAD a month, better spent once Best Buy needs the data in its own subscription
-  - Sizing: 182 rows today
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
