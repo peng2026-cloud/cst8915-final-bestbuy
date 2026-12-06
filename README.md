@@ -21,14 +21,6 @@ Azure services:
 
 ### 2.1 Order demo
 
-Before recording, run:
-
-```powershell
-kubectl scale deploy virtual-customer virtual-worker --replicas=0
-```
-
-Demo:
-
 - **Terminal:** run the command below → the six services are Running (AKS).
 
   ```powershell
