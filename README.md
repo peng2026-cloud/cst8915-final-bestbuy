@@ -45,7 +45,7 @@ Four chains, following the step numbers in the diagram. Each action is written a
 
 Configuration:
 
-- The ConfigMap `bestbuy-config` holds the endpoints and names; the Secret `bestbuy-secrets` holds the Service Bus and Cosmos DB keys.
+- The ConfigMap [`bestbuy-config`](Deployment%20Files/config-map.yaml) holds the endpoints and names; the Secret [`bestbuy-secrets`](Deployment%20Files/secrets.example.yaml) holds the Service Bus and Cosmos DB keys.
 
 ## 4. Design and pricing rationale
 
