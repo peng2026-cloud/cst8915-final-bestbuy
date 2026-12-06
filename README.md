@@ -210,24 +210,16 @@ Data:
 
 Answer ([revenue_by_category.kql](analytics/revenue_by_category.kql)), for the orders up to 2026-12-05 22:12:48 UTC:
 
-| Category | Orders | Units | Revenue (CAD) |
-|---|---:|---:|---:|
-| Computers | 33 | 53 | 36,199.47 |
-| Cameras | 18 | 30 | 29,999.70 |
-| Phones | 22 | 35 | 27,999.65 |
-| TV and Home Theatre | 24 | 31 | 20,149.69 |
-| Gaming | 22 | 28 | 18,199.72 |
-| Audio | 32 | 63 | 15,889.37 |
-| Wearables | 23 | 33 | 9,899.67 |
+![Data Explorer revenue by category](docs/demo/8-revenue.png)
 
 - Computers (laptops and tablets) earn the most.
 - Audio sells the most units but ranks sixth, because headphones and speakers are cheaper.
 
-Proof:
+Proof ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): Cosmos DB computes the Computers revenue itself, 36,199.47, the same as Data Explorer.
 
-- Cosmos DB computes the Computers revenue itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): 36,199.47, the same as Data Explorer.
-- Python computes every category from the export ([export_orders.py](analytics/export_orders.py)) and matches Data Explorer line by line.
-- Data Explorer, Python and Cosmos DB ([verify_cosmos.py](analytics/verify_cosmos.py)) all count 90 orders and 158,337.27 CAD.
+![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
+
+- Python ([export_orders.py](analytics/export_orders.py)) and Cosmos DB ([verify_cosmos.py](analytics/verify_cosmos.py)) also give the same totals as Data Explorer: 90 orders and 158,337.27 CAD.
 
 ## 6. Deployment instructions
 
