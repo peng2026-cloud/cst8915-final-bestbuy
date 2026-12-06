@@ -136,7 +136,7 @@ Configuration:
   - Why:
     - free for one year with 100 GB of storage
     - it has no SLA, and a paid cluster costs 374.12 CAD a month
-  - Source: [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use)
+  - Source: [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use)
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
@@ -156,7 +156,7 @@ Assumptions:
 | 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | [Microsoft, 2026b, meter “Standard IPv4 Static Public IP”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 | 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [Microsoft, 2026b, meter “Basic Messaging Operations”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 | 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [Microsoft, 2026b, meters “100 RU/s”, “Data Stored”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 | | **Total** | | | **548.38** | |
 
 - The nodes and their disks are 86% of the bill.
@@ -171,28 +171,14 @@ Assumptions:
 
 ## 5. Business analytics
 
-Question:
+- Question: which product category brings in the most revenue?
+- Data: the orders in Cosmos DB, loaded into the Data Explorer table `OrderLines` ([export_orders.py](analytics/export_orders.py), [ingest_order_lines.kql](analytics/ingest_order_lines.kql))
+- Answer: Computers, 36,199.47 CAD ([revenue_by_category.kql](analytics/revenue_by_category.kql))
 
-- Which product category brings in the most revenue?
-- The answer tells the manager where to put floor space, stock and promotions.
+  ![Data Explorer revenue by category](docs/demo/8-revenue.png)
+- Proof: Cosmos DB computes the same 36,199.47 itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql))
 
-Data:
-
-- [export_orders.py](analytics/export_orders.py) reads the orders from Cosmos DB and writes one row per product with its category.
-- [ingest_order_lines.kql](analytics/ingest_order_lines.kql) loads the rows into the Data Explorer table `OrderLines` with `.set-or-replace`, where the "data replaces the data in the table" ([Microsoft, 2026e, “Ingest from query” section, table](https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer#:~:text=Data%20replaces%20the%20data%20in%20the%20table)).
-
-Answer ([revenue_by_category.kql](analytics/revenue_by_category.kql)), for the orders up to 2026-12-05 22:12:48 UTC:
-
-![Data Explorer revenue by category](docs/demo/8-revenue.png)
-
-- Computers (laptops and tablets) earn the most.
-- Audio sells the most units but ranks sixth, because headphones and speakers are cheaper.
-
-Proof ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): Cosmos DB computes the Computers revenue itself, 36,199.47, the same as Data Explorer.
-
-![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
-
-- Python ([export_orders.py](analytics/export_orders.py)) and Cosmos DB ([verify_cosmos.py](analytics/verify_cosmos.py)) also give the same totals as Data Explorer: 90 orders and 158,337.27 CAD.
+  ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
 ## 6. Deployment instructions
 
@@ -346,6 +332,4 @@ Microsoft. (2026c). *Azure Service Bus premium messaging tier*. Microsoft Learn.
 
 Microsoft. (2026d). *Cluster management pricing tiers for Azure Kubernetes Service (AKS)*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
 
-Microsoft. (2026e). *Ingest from query (.set, .append, .set-or-append, .set-or-replace)*. Microsoft Learn. https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer
-
-Microsoft. (2026f). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
+Microsoft. (2026e). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
