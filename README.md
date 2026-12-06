@@ -135,7 +135,7 @@ Configuration:
 Assumptions:
 
 - Region: Canada Central, where a Canadian store would run; the prototype runs in West US on the student subscription.
-- Prices: pay-as-you-go list prices in CAD before credits, read from the Azure Retail Prices API on 2026-12-05 by [cost/fetch_prices.py](cost/fetch_prices.py) into [cost/prices_canadacentral.json](cost/prices_canadacentral.json) ([Microsoft, 2026b, “Azure Retail Prices overview” section, para. 1](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices#:~:text=get%20retail%20prices%20for%20all%20Azure%20services)).
+- Prices: pay-as-you-go list prices in CAD before credits, read from the Azure Retail Prices API on 2026-12-05 (Microsoft, 2026b).
 - Hours: every resource runs 730 hours a month.
 - Service Bus: three operations per order: send, receive and settle.
 - Cosmos DB: about 1 KB per order, so 10,000 orders take about 10 MB, billed as 1 GB.
