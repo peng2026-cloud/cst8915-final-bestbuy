@@ -28,13 +28,13 @@ Azure services:
   ```
 
   ![kubectl get pods shows six services running](docs/demo/1-pods.png)
-- **[Open store-front](http://20.237.175.232/)** → click **Add to Cart** on two products → click **Cart (2)** → click **Checkout** → click **OK** (step 1).
+- **[Open store-front](http://20.237.175.232/)** → click **Add to Cart** under **15-inch Laptop, 16 GB RAM, 512 GB SSD** (1099.99) → click **Add to Cart** under **Smartphone, 128 GB, Unlocked** (799.99) → click **Cart (2)** → click **Checkout** → click **OK** (step 1).
 
   ![store-front cart with two products and the Checkout button](docs/demo/2-cart.png)
 - **[Open the Service Bus queue](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.ServiceBus/namespaces/bestbuy-sb-pw/queues/orders/overview)** → click **Refresh** → Active = 1 (step 2).
 
   ![Service Bus queue orders with one active message](docs/demo/3-queue-1.png)
-- **[Open store-admin](http://168.62.223.95/)** → click **Orders** → the new order is the last row (steps 3 and 5).
+- **[Open store-admin](http://168.62.223.95/)** → click **Orders** → the new order is the last row, total 1899.98 (steps 3 and 5).
 
   ![store-admin Orders page with the new order](docs/demo/4-orders.png)
 - **Service Bus queue tab** → click **Refresh** → Active = 0.
