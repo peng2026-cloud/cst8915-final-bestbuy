@@ -21,35 +21,35 @@ Azure services:
 
 ### 2.1 Order demo
 
-Before recording: virtual-customer and virtual-worker run at 0 replicas, and the Orders page of store-admin stays closed until the order is in the queue, because opening it takes the order from the queue.
+Before recording: virtual-customer and virtual-worker run at 0 replicas, and the Orders page of store-admin stays closed until the order is in the queue, because opening it takes the order from the queue. Open store-admin from its home page and click **Orders**; loading `/orders` directly returns a 404 from order-service, because the nginx rule for `/order` also matches `/orders`.
 
 - **Terminal:** run `kubectl get pods` → the six services run on AKS.
 
   ![kubectl get pods shows six services running](docs/demo/1-pods.png)
 - **[store-front](http://20.237.175.232/):** add two products to the cart and check out → the customer places an order (step 1).
 
-  ![store-front cart with two products and the Checkout button](docs/demo/2-cart.jpg)
+  ![store-front cart with two products and the Checkout button](docs/demo/2-cart.png)
 - **Azure portal, Service Bus `bestbuy-sb-pw`, queue `orders`:** refresh the overview → Active messages = 1, the order waits in the queue (step 2).
 
-  ![Service Bus queue orders with one active message](docs/demo/3-queue-1.jpg)
+  ![Service Bus queue orders with one active message](docs/demo/3-queue-1.png)
 - **[store-admin](http://168.62.223.95/):** open **Orders** → the new order appears (steps 3 and 5); refresh the queue in the portal → it is back to 0.
 
-  ![store-admin Orders page with the new order](docs/demo/4-orders.jpg)
+  ![store-admin Orders page with the new order](docs/demo/4-orders.png)
 
-  ![Service Bus queue orders back to zero active messages](docs/demo/4-queue-0.jpg)
+  ![Service Bus queue orders back to zero active messages](docs/demo/4-queue-0.png)
 - **Azure portal, Cosmos DB `bestbuy-cosmos-pw`, Data Explorer, `orderdb` > `orders`:** run this query → the order is saved with `status` 0, Pending (step 4).
 
   ```sql
   SELECT TOP 1 c.orderId, c.status, c.orderDate, c.items FROM c ORDER BY c._ts DESC
   ```
 
-  ![Cosmos DB query result with status 0](docs/demo/5-cosmos-pending.jpg)
+  ![Cosmos DB query result with status 0](docs/demo/5-cosmos-pending.png)
 - **store-admin:** open the order and click **Complete Order** → the employee fulfils the order (step 6).
 
-  ![store-admin order detail with the Complete Order button](docs/demo/6-complete-order.jpg)
+  ![store-admin order detail with the Complete Order button](docs/demo/6-complete-order.png)
 - **Cosmos DB Data Explorer:** run the query again → the same order now has `status` 2, Complete (step 7).
 
-  ![Cosmos DB query result with status 2](docs/demo/7-cosmos-complete.jpg)
+  ![Cosmos DB query result with status 2](docs/demo/7-cosmos-complete.png)
 
 ## 3. Architecture diagram
 
