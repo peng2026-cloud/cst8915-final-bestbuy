@@ -185,7 +185,7 @@ Manager Question: which product category brings in the most revenue?
    az aks get-credentials -g BestBuyRG -n BestBuyCluster
    ```
 
-2. Create the Service Bus queue with one key that can only send and one that can only listen:
+2. Create the Service Bus queue with a send key and a listen key:
 
    ```bash
    az servicebus namespace create -g BestBuyRG -n bestbuy-sb-pw --sku Basic
@@ -202,10 +202,7 @@ Manager Question: which product category brings in the most revenue?
    az cosmosdb sql container create -g BestBuyRG -a bestbuy-cosmos-pw -d orderdb -n orders -p /storeId --throughput 400
    ```
 
-4. Fill in the Secret and deploy:
-   - Copy `Deployment Files/secrets.example.yaml` to `Deployment Files/secrets.yaml` (ignored by Git).
-   - Fill in the keys from `az servicebus queue authorization-rule keys list ... --query primaryKey` and `az cosmosdb keys list ... --query primaryMasterKey`.
-   - Apply the configuration and the application:
+4. Copy `secrets.example.yaml` to `secrets.yaml`, fill in the three keys, and deploy:
 
    ```bash
    kubectl apply -f "Deployment Files/config-map.yaml"
@@ -214,28 +211,23 @@ Manager Question: which product category brings in the most revenue?
    kubectl get svc store-front store-admin
    ```
 
-5. Set up the pipelines:
-   - Save the base64 kubeconfig as `$HOME/final-kubeconfig.b64`.
-   - Run `scripts/set-fork-settings.ps1`; it sets the secrets `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA` and the variables `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME` in the eight component repositories.
+5. Save the base64 kubeconfig as `$HOME/final-kubeconfig.b64` and run `scripts/set-fork-settings.ps1`; it sets the GitHub Actions secrets and variables in the eight component repositories.
 
-6. Run the analytics:
-   - Create a free cluster with a database `BestBuySales`.
-   - Export the orders:
+6. Create a free Data Explorer cluster with a database `BestBuySales`, then export the orders:
 
    ```bash
    COSMOS_KEY=$(az cosmosdb keys list -g BestBuyRG -n bestbuy-cosmos-pw --query primaryMasterKey -o tsv) python analytics/export_orders.py
    ```
 
-   - Run `analytics/ingest_order_lines.kql` and then `analytics/revenue_by_category.kql` in the Data Explorer web UI.
-   - Compare with `python analytics/verify_cosmos.py` (same `COSMOS_KEY`).
+7. Run the generated `analytics/ingest_order_lines.kql` in the Data Explorer web UI, then follow section 5.
 
 ### 6.1 Deployment Files
 
 | File | Contents |
 |---|---|
-| `bestbuy-all-in-one.yaml` | Deployments and Services for the eight components, images `zhizunbao2019/<component>:final`; order-service and makeline-service read their settings from the ConfigMap and the Secret. |
-| `config-map.yaml` | ConfigMap `bestbuy-config`: Service Bus host, port, transport and rule names; Cosmos DB endpoint, database, container and partition key. |
-| `secrets.example.yaml` | Secret `bestbuy-secrets` with placeholders for the two Service Bus keys and the Cosmos DB key, plus the OpenAI key secrets for ai-service. |
+| `bestbuy-all-in-one.yaml` | Deployments and Services for the eight components |
+| `config-map.yaml` | ConfigMap `bestbuy-config`: Service Bus and Cosmos DB endpoints and names |
+| `secrets.example.yaml` | Secret `bestbuy-secrets`: placeholders for the Service Bus and Cosmos DB keys |
 
 ## 7. Application components
 
