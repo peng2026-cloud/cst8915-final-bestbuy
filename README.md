@@ -81,39 +81,6 @@ Azure services:
 
   ![Cosmos DB query result with status 2](docs/demo/7-cosmos-complete.png)
 
-### 2.2 Analytics demo
-
-- **Manager question: which product category brings in the most revenue?**
-- **Answer**
-  - [open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)
-  - click in the query editor
-  - press **Ctrl+A**
-  - paste:
-
-    ```kusto
-    OrderLines | summarize Orders = dcount(OrderId), Units = sum(Quantity), Revenue = round(sum(Quantity * UnitPrice), 2) by Category | order by Revenue desc
-    ```
-
-  - click **Run**
-  - check: Computers is the first row, 36,199.47
-  - check: Audio has the most units, 63
-
-  ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- **Proof**
-  - [open Cosmos DB Data Explorer](https://portal.azure.com/#@/resource/subscriptions/438b7dea-267c-4f39-9b53-d5965181eb79/resourceGroups/BestBuyRG/providers/Microsoft.DocumentDB/databaseAccounts/bestbuy-cosmos-pw/DataExplorerBlade)
-  - click **orders** under **orderdb**
-  - click **New SQL Query**
-  - paste:
-
-    ```sql
-    SELECT VALUE SUM(i.quantity * i.price) FROM c JOIN i IN c.items WHERE i.productId IN (1, 5) AND c.orderDate <= "2026-12-05T22:12:48.037Z"
-    ```
-
-  - click **Execute Query**
-  - check: 36199.47, the same as Computers in Data Explorer
-
-  ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
-
 ## 3. Architecture diagram
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
