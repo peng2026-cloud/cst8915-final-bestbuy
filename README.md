@@ -83,6 +83,7 @@ Azure services:
 
 ### 2.2 Analytics demo
 
+- **Manager question:** which product category brings in the most revenue?
 - **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
   - click in the query editor
   - press **Ctrl+A**
