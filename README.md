@@ -115,17 +115,17 @@ Configuration:
 
 | # | Service | Choice | Why |
 |---|---|---|---|
-| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype (Microsoft, [2026d](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning))</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store (Microsoft, [2026b](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices), [2026d](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning))</li><li>alternative considered: none, the handout requires AKS</li></ul> |
-| 2 | Service Bus | Basic, one queue | <ul><li>one queue is enough and Basic supports queues only (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only))</li><li>Standard adds topics and duplicate detection (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only))</li><li>alternative considered: Azure Storage queues, not chosen because they have no automatic dead-lettering and do not speak AMQP, which the starter code uses (Microsoft, [2026e](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=Automatic%20dead%20lettering&text=Runtime%20protocol))</li></ul> |
-| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month (Microsoft, [2026a](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB))</li><li>serverless has no free tier (Microsoft, [2026a](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=Free%20tier%20is%20currently%20not%20available%20for%20serverless))</li><li>alternative considered: Azure SQL Database, not chosen because an order and its items list would need two tables, while Cosmos DB keeps the order as one JSON document (Microsoft, [2026f](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=semi%2Dstructured%20documents%2C%20often%20in%20JSON%20format))</li></ul> |
-| 4 | Data Explorer | Free cluster | <ul><li>free for one year with 100 GB of storage (Microsoft, [2026g](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use))</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575)) (Microsoft, [2026b](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices), [2026g](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=excluded%20from%20all%20service%20level%20agreements))</li><li>alternative considered: Azure Synapse Analytics, not chosen because it is built for enterprise data warehouses, while Data Explorer queries the raw order lines without a curated star schema (Microsoft, [2026h](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema), [2026i](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=enterprise%20analytics%20service))</li></ul> |
+| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | Alternative considered: none, the handout requires AKS |
+| 2 | Service Bus | Basic, one queue | Alternative considered: Azure Storage queues, not chosen because they have no automatic dead-lettering and do not speak AMQP, which the starter code uses (Microsoft, [2026b](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=Automatic%20dead%20lettering&text=Runtime%20protocol)) |
+| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | Alternative considered: Azure SQL Database, not chosen because an order and its items list would need two tables, while Cosmos DB keeps the order as one JSON document (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=semi%2Dstructured%20documents%2C%20often%20in%20JSON%20format)) |
+| 4 | Data Explorer | Free cluster | Alternative considered: Azure Synapse Analytics, not chosen because it is built for enterprise data warehouses, while Data Explorer queries the raw order lines without a curated star schema (Microsoft, [2026d](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema), [2026e](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=enterprise%20analytics%20service)) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
 Assumptions:
 
 - Region: Canada Central
-- Prices: CAD list prices before credits, Azure Retail Prices API, 2026-12-05 (Microsoft, 2026b)
+- Prices: CAD list prices before credits, Azure Retail Prices API, 2026-12-05 (Microsoft, 2026a)
 - Usage:
   - 730 hours a month
   - 3 Service Bus operations per order
@@ -332,20 +332,12 @@ The following were done by the student:
 
 ## References
 
-Microsoft. (2026a). *Azure Cosmos DB lifetime free tier*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier
+Microsoft. (2026a). *Azure Retail Prices overview*. Microsoft Learn. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
 
-Microsoft. (2026b). *Azure Retail Prices overview*. Microsoft Learn. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
+Microsoft. (2026b). *Storage queues and Service Bus queues - compared and contrasted*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted
 
-Microsoft. (2026c). *Azure Service Bus premium messaging tier*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging
+Microsoft. (2026c). *Understand data models*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
 
-Microsoft. (2026d). *Cluster management pricing tiers for Azure Kubernetes Service (AKS)*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
+Microsoft. (2026d). *What is Azure Data Explorer?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
 
-Microsoft. (2026e). *Storage queues and Service Bus queues - compared and contrasted*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted
-
-Microsoft. (2026f). *Understand data models*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
-
-Microsoft. (2026g). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
-
-Microsoft. (2026h). *What is Azure Data Explorer?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
-
-Microsoft. (2026i). *What is Azure Synapse Analytics?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+Microsoft. (2026e). *What is Azure Synapse Analytics?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
