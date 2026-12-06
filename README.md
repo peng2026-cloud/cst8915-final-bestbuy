@@ -113,12 +113,12 @@ Configuration:
 
 ### 4.1 Azure service choices
 
-| # | Service | Choice | Why |
-|---|---|---|---|
-| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>Alternative considered: none</li><li>Why: the handout requires AKS</li></ul> |
-| 2 | Service Bus | Basic, one queue | <ul><li>Alternative considered: Azure Storage queues</li><li>Not chosen because a Storage queue must be polled and does not dead-letter failed messages; Service Bus gives makeline-service a long-polling receive, a dead-letter queue, and separate send and listen rights (Microsoft, [2026b](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=without%20having%20to%20poll%20the%20queue&text=Automatic%20dead%20lettering&text=different%20rights%20and%20permissions%20for%20senders%20and%20receivers))</li></ul> |
-| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>Alternative considered: Azure SQL Database</li><li>Not chosen because relational tables are normalized with schema-on-write, so an order and its items need a join; makeline-service reads and updates each order as a whole, which a document store keeps as one JSON document with its items list (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=normalized%20tables%20by%20using%20schema%2Don%2Dwrite&text=lists%20and%20child%20collections))</li></ul> |
-| 4 | Data Explorer | Free cluster | <ul><li>Alternative considered: Azure Synapse Analytics</li><li>Not chosen because Synapse dedicated SQL pools reserve compute for data loaded into SQL tables, while Data Explorer runs interactive queries on the raw order lines without a curated star schema (Microsoft, [2026d](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema), [2026e](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=reserve%20processing%20power))</li></ul> |
+| # | Service | Choice | Other options | Why |
+|---|---|---|---|---|
+| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>Azure Container Apps</li><li>Azure App Service</li></ul> | <ul><li>Azure runs the Kubernetes control plane, and Kubernetes deploys, scales and restarts the eight containers (Microsoft, [2026b](https://learn.microsoft.com/en-us/azure/aks/concepts-clusters-workloads#:~:text=automating%20the%20deployment%2C%20scaling%2C%20and%20management&text=Azure%2Dmanaged%20AKS%20control%20plane))</li><li>a ConfigMap and a Secret give the settings and keys to the pods, and each pipeline rolls out a new image with `kubectl set image`</li></ul> |
+| 2 | Service Bus | Basic, one queue | <ul><li>Azure Storage queues</li><li>Azure Event Hubs</li><li>Azure Event Grid</li></ul> | <ul><li>makeline-service receives orders with a long-polling receive instead of polling the queue (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=without%20having%20to%20poll%20the%20queue))</li><li>messages that cannot be processed move to a dead-letter queue automatically (section 9) (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=Automatic%20dead%20lettering))</li><li>send and listen rights are separate: order-service holds the sender key, makeline-service the listener key (Microsoft, [2026c](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted#:~:text=different%20rights%20and%20permissions%20for%20senders%20and%20receivers))</li></ul> |
+| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>Azure SQL Database</li><li>Azure Database for PostgreSQL</li><li>Azure DocumentDB</li></ul> | <ul><li>each order is one JSON document with its items list, so makeline-service creates and updates it as a whole, without joins (Microsoft, [2026d](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=lists%20and%20child%20collections))</li><li>the schema is per document, so `orderDate` was added without a migration (Microsoft, [2026d](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=Per%2Ddocument%20schema%20flexibility))</li></ul> |
+| 4 | Data Explorer | Free cluster | <ul><li>Azure Synapse Analytics</li><li>Microsoft Fabric</li><li>Azure Databricks</li></ul> | <ul><li>it loads the raw order lines into one table and answers the question with one interactive KQL aggregation, with no star schema to build first (Microsoft, [2026e](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=Interactive%20analytics&text=fully%20curated%20star%20schema))</li></ul> |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
@@ -334,10 +334,10 @@ The following were done by the student:
 
 Microsoft. (2026a). *Azure Retail Prices overview*. Microsoft Learn. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
 
-Microsoft. (2026b). *Storage queues and Service Bus queues - compared and contrasted*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted
+Microsoft. (2026b). *Core concepts for Azure Kubernetes Service (AKS)*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/aks/concepts-clusters-workloads
 
-Microsoft. (2026c). *Understand data models*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
+Microsoft. (2026c). *Storage queues and Service Bus queues - compared and contrasted*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted
 
-Microsoft. (2026d). *What is Azure Data Explorer?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
+Microsoft. (2026d). *Understand data models*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models
 
-Microsoft. (2026e). *What is Azure Synapse Analytics?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+Microsoft. (2026e). *What is Azure Data Explorer?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview
