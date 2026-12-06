@@ -148,15 +148,15 @@ Assumptions:
 
 | # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) | Source |
 |---|---|---|---|---:|---|
-| 1 | AKS control plane | Free tier, no uptime SLA | 730 h | 0.00 | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Free%20cluster%20management) |
-| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 | [Microsoft, 2026b, meter “E2s v3”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 | [Microsoft, 2026b, meter “D2s v3”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 | [Microsoft, 2026b, meter “P10 LRS Disk”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 | [Microsoft, 2026b, meters “Standard Included LB Rules and Outbound Rules”, “Standard Data Processed”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | [Microsoft, 2026b, meter “Standard IPv4 Static Public IP”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [Microsoft, 2026b, meter “Basic Messaging Operations”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [Microsoft, 2026b, meters “100 RU/s”, “Data Stored”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| 1 | AKS control plane | Free tier, no uptime SLA | 730 h | 0.00 | Microsoft, 2026d, “AKS pricing tiers comparison” section, table |
+| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 | Microsoft, 2026b, meter “E2s v3” |
+| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 | Microsoft, 2026b, meter “D2s v3” |
+| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 | Microsoft, 2026b, meter “P10 LRS Disk” |
+| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 | Microsoft, 2026b, meters “Standard Included LB Rules and Outbound Rules”, “Standard Data Processed” |
+| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | Microsoft, 2026b, meter “Standard IPv4 Static Public IP” |
+| 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | Microsoft, 2026b, meter “Basic Messaging Operations” |
+| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | Microsoft, 2026b, meters “100 RU/s”, “Data Stored” |
+| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3 |
 | | **Total** | | | **548.38** | |
 
 - The nodes and their disks are 86% of the bill.
@@ -164,24 +164,42 @@ Assumptions:
 
 | # | Option | Calculation (CAD) | Change per month (CAD) | Source |
 |---|---|---|---:|---|
-| 1 | AKS Standard tier (uptime SLA) | 730 h x 0.1431/h | +104.46 | [Microsoft, 2026b, meter “Standard Uptime SLA”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 2 | Cosmos DB free tier discount (first 1000 RU/s and 25 GB) | applies to one account per subscription | -37.19 | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-| 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | [Microsoft, 2026b, meters “E2s v3”, “P10 LRS Disk”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
-| 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | [Microsoft, 2026b, meters “E2a v4/E2as v4”, “Standard Engine Cluster Markup”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 1 | AKS Standard tier (uptime SLA) | 730 h x 0.1431/h | +104.46 | Microsoft, 2026b, meter “Standard Uptime SLA” |
+| 2 | Cosmos DB free tier discount (first 1000 RU/s and 25 GB) | applies to one account per subscription | -37.19 | Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1 |
+| 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | Microsoft, 2026b, meters “E2s v3”, “P10 LRS Disk” |
+| 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | Microsoft, 2026b, meters “E2a v4/E2as v4”, “Standard Engine Cluster Markup” |
 
 ## 5. Business analytics
 
-- Question: which product category brings in the most revenue?
-- Answer: Computers, 36,199.47 CAD
+Question: which product category brings in the most revenue?
+
+- **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
+  - paste:
+
+    ```kql
+    OrderLines | summarize Orders = dcount(OrderId), Units = sum(Quantity), Revenue = round(sum(Quantity * UnitPrice), 2) by Category | order by Revenue desc
+    ```
+
+  - click **Run**
+  - check: Computers is first, 36,199.47 CAD
 
   ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- Proof: Cosmos DB computes the same 36,199.47 itself
+- **Cosmos DB tab**
+  - click **New SQL Query**
+  - paste (Computers = products 1 and 5; orders up to the export time):
+
+    ```sql
+    SELECT VALUE SUM(i.quantity * i.price) FROM c JOIN i IN c.items WHERE i.productId IN (1, 5) AND c.orderDate <= "2026-12-05T22:12:48.037Z"
+    ```
+
+  - click **Execute Query**
+  - check: the same 36199.47
 
   ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
 ## 6. Deployment instructions
 
-- In Git Bash, run `export MSYS_NO_PATHCONV=1` first (see section 9).
+- In Git Bash, run `export MSYS_NO_PATHCONV=1` first.
 
 1. Create the resource group, the cluster and the two node pools:
 
@@ -201,7 +219,7 @@ Assumptions:
    az servicebus queue authorization-rule create -g BestBuyRG --namespace-name bestbuy-sb-pw --queue-name orders -n listener --rights Listen
    ```
 
-3. Create the Cosmos DB account with free tier, the database and the container (makeline-service does not create the container):
+3. Create the Cosmos DB account with free tier, the database and the container:
 
    ```bash
    az cosmosdb create -g BestBuyRG -n bestbuy-cosmos-pw --enable-free-tier true
@@ -223,8 +241,7 @@ Assumptions:
 
 5. Set up the pipelines:
    - Save the base64 kubeconfig as `$HOME/final-kubeconfig.b64`.
-   - Run [scripts/set-fork-settings.ps1](scripts/set-fork-settings.ps1) with `gh` signed in as the repository owner.
-   - It enables Actions in the eight component repositories and sets the secrets `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA` and the variables `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME`.
+   - Run `scripts/set-fork-settings.ps1`; it sets the secrets `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA` and the variables `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME` in the eight component repositories.
 
 6. Run the analytics:
    - Create a free cluster with a database `BestBuySales`.
@@ -239,26 +256,26 @@ Assumptions:
 
 ### 6.1 Deployment Files
 
-| File | Contents | Source |
-|---|---|---|
-| [bestbuy-all-in-one.yaml](Deployment%20Files/bestbuy-all-in-one.yaml) | Deployments and Services for the eight components, images `zhizunbao2019/<component>:final`; order-service and makeline-service read their settings from the ConfigMap and the Secret. | Lab 8 all-in-one manifest, changed (see section 8) |
-| [config-map.yaml](Deployment%20Files/config-map.yaml) | ConfigMap `bestbuy-config`: Service Bus host, port, transport and rule names; Cosmos DB endpoint, database, container and partition key. | new |
-| [secrets.example.yaml](Deployment%20Files/secrets.example.yaml) | Secret `bestbuy-secrets` with placeholders for the two Service Bus keys and the Cosmos DB key, plus the OpenAI key secrets for ai-service. | new; OpenAI secrets from Lab 8 |
+| File | Contents |
+|---|---|
+| `bestbuy-all-in-one.yaml` | Deployments and Services for the eight components, images `zhizunbao2019/<component>:final`; order-service and makeline-service read their settings from the ConfigMap and the Secret. |
+| `config-map.yaml` | ConfigMap `bestbuy-config`: Service Bus host, port, transport and rule names; Cosmos DB endpoint, database, container and partition key. |
+| `secrets.example.yaml` | Secret `bestbuy-secrets` with placeholders for the two Service Bus keys and the Cosmos DB key, plus the OpenAI key secrets for ai-service. |
 
 ## 7. Application components
 
-| # | Component | Role | Source code | Docker Hub image | Successful GitHub Actions run | Source |
-|---|---|---|---|---|---|---|
-| 1 | store-front | Customer web store (Vue) | [store-front-L8](https://github.com/peng2026-cloud/store-front-L8) | [zhizunbao2019/store-front:final](https://hub.docker.com/r/zhizunbao2019/store-front/tags) | [run 47574205239](https://github.com/peng2026-cloud/store-front-L8/actions/runs/47574205239) | fork of [ramymohamed10/store-front-L8](https://github.com/ramymohamed10/store-front-L8) |
-| 2 | store-admin | Employee admin site (Vue) | [store-admin-L8](https://github.com/peng2026-cloud/store-admin-L8) | [zhizunbao2019/store-admin:final](https://hub.docker.com/r/zhizunbao2019/store-admin/tags) | [run 47577127646](https://github.com/peng2026-cloud/store-admin-L8/actions/runs/47577127646) | fork of [ramymohamed10/store-admin-L8](https://github.com/ramymohamed10/store-admin-L8) |
-| 3 | order-service | Takes orders, sends them to Service Bus (Node.js) | [order-service-L8](https://github.com/peng2026-cloud/order-service-L8) | [zhizunbao2019/order-service:final](https://hub.docker.com/r/zhizunbao2019/order-service/tags) | [run 47573973489](https://github.com/peng2026-cloud/order-service-L8/actions/runs/47573973489) | fork of [ramymohamed10/order-service-L8](https://github.com/ramymohamed10/order-service-L8) |
-| 4 | product-service | Product catalog (Rust) | [product-service-L8](https://github.com/peng2026-cloud/product-service-L8) | [zhizunbao2019/product-service:final](https://hub.docker.com/r/zhizunbao2019/product-service/tags) | [run 47573897521](https://github.com/peng2026-cloud/product-service-L8/actions/runs/47573897521) | fork of [ramymohamed10/product-service-L8](https://github.com/ramymohamed10/product-service-L8) |
-| 5 | makeline-service | Receives orders, stores and updates them in Cosmos DB (Go) | [makeline-service-L8](https://github.com/peng2026-cloud/makeline-service-L8) | [zhizunbao2019/makeline-service:final](https://hub.docker.com/r/zhizunbao2019/makeline-service/tags) | [run 47573907690](https://github.com/peng2026-cloud/makeline-service-L8/actions/runs/47573907690) | fork of [ramymohamed10/makeline-service-L8](https://github.com/ramymohamed10/makeline-service-L8) |
-| 6 | ai-service | Product descriptions for the admin site (Python) | [ai-service-L8](https://github.com/peng2026-cloud/ai-service-L8) | [zhizunbao2019/ai-service:final](https://hub.docker.com/r/zhizunbao2019/ai-service/tags) | [run 47573913544](https://github.com/peng2026-cloud/ai-service-L8/actions/runs/47573913544) | fork of [ramymohamed10/ai-service-L8](https://github.com/ramymohamed10/ai-service-L8) |
-| 7 | virtual-customer | Places simulated orders at catalog prices (Rust) | [virtual-customer-L8](https://github.com/peng2026-cloud/virtual-customer-L8) | [zhizunbao2019/virtual-customer:final](https://hub.docker.com/r/zhizunbao2019/virtual-customer/tags) | [run 47573906012](https://github.com/peng2026-cloud/virtual-customer-L8/actions/runs/47573906012) | fork of [ramymohamed10/virtual-customer-L8](https://github.com/ramymohamed10/virtual-customer-L8) |
-| 8 | virtual-worker | Completes simulated orders (Rust) | [virtual-worker-L8](https://github.com/peng2026-cloud/virtual-worker-L8) | [zhizunbao2019/virtual-worker:final](https://hub.docker.com/r/zhizunbao2019/virtual-worker/tags) | [run 47573921556](https://github.com/peng2026-cloud/virtual-worker-L8/actions/runs/47573921556) | fork of [ramymohamed10/virtual-worker-L8](https://github.com/ramymohamed10/virtual-worker-L8) |
+| # | Component | Role | Source code | Docker Hub image | Successful GitHub Actions run |
+|---|---|---|---|---|---|
+| 1 | store-front | Customer web store (Vue) | [store-front-L8](https://github.com/peng2026-cloud/store-front-L8) | [zhizunbao2019/store-front:final](https://hub.docker.com/r/zhizunbao2019/store-front/tags) | [run 47574205239](https://github.com/peng2026-cloud/store-front-L8/actions/runs/47574205239) |
+| 2 | store-admin | Employee admin site (Vue) | [store-admin-L8](https://github.com/peng2026-cloud/store-admin-L8) | [zhizunbao2019/store-admin:final](https://hub.docker.com/r/zhizunbao2019/store-admin/tags) | [run 47577127646](https://github.com/peng2026-cloud/store-admin-L8/actions/runs/47577127646) |
+| 3 | order-service | Takes orders, sends them to Service Bus (Node.js) | [order-service-L8](https://github.com/peng2026-cloud/order-service-L8) | [zhizunbao2019/order-service:final](https://hub.docker.com/r/zhizunbao2019/order-service/tags) | [run 47573973489](https://github.com/peng2026-cloud/order-service-L8/actions/runs/47573973489) |
+| 4 | product-service | Product catalog (Rust) | [product-service-L8](https://github.com/peng2026-cloud/product-service-L8) | [zhizunbao2019/product-service:final](https://hub.docker.com/r/zhizunbao2019/product-service/tags) | [run 47573897521](https://github.com/peng2026-cloud/product-service-L8/actions/runs/47573897521) |
+| 5 | makeline-service | Receives orders, stores and updates them in Cosmos DB (Go) | [makeline-service-L8](https://github.com/peng2026-cloud/makeline-service-L8) | [zhizunbao2019/makeline-service:final](https://hub.docker.com/r/zhizunbao2019/makeline-service/tags) | [run 47573907690](https://github.com/peng2026-cloud/makeline-service-L8/actions/runs/47573907690) |
+| 6 | ai-service | Product descriptions for the admin site (Python) | [ai-service-L8](https://github.com/peng2026-cloud/ai-service-L8) | [zhizunbao2019/ai-service:final](https://hub.docker.com/r/zhizunbao2019/ai-service/tags) | [run 47573913544](https://github.com/peng2026-cloud/ai-service-L8/actions/runs/47573913544) |
+| 7 | virtual-customer | Places simulated orders at catalog prices (Rust) | [virtual-customer-L8](https://github.com/peng2026-cloud/virtual-customer-L8) | [zhizunbao2019/virtual-customer:final](https://hub.docker.com/r/zhizunbao2019/virtual-customer/tags) | [run 47573906012](https://github.com/peng2026-cloud/virtual-customer-L8/actions/runs/47573906012) |
+| 8 | virtual-worker | Completes simulated orders (Rust) | [virtual-worker-L8](https://github.com/peng2026-cloud/virtual-worker-L8) | [zhizunbao2019/virtual-worker:final](https://hub.docker.com/r/zhizunbao2019/virtual-worker/tags) | [run 47573921556](https://github.com/peng2026-cloud/virtual-worker-L8/actions/runs/47573921556) |
 
-Each pipeline ([.github/workflows/ci_cd.yaml](https://github.com/peng2026-cloud/order-service-L8/blob/main/.github/workflows/ci_cd.yaml)) has four jobs:
+Each pipeline (`.github/workflows/ci_cd.yaml`) has four jobs:
 
 - Build the image.
 - Test it.
@@ -273,13 +290,13 @@ Each pipeline ([.github/workflows/ci_cd.yaml](https://github.com/peng2026-cloud/
 | # | Part | What I built or changed | Source |
 |---|---|---|---|
 | 1 | product-service | Replaced the pet catalog with nine Best Buy electronics products and CAD prices. | [commit 352fcd0](https://github.com/peng2026-cloud/product-service-L8/commit/352fcd0) |
-| 2 | store-front, store-admin | Rebranded to Best Buy Demo Store (text logo, Best Buy blue navigation bar, page titles), removed the pet images and logos, and added nine product drawings. | [store-front 29902da](https://github.com/peng2026-cloud/store-front-L8/commit/29902da), [store-admin 8bf4019](https://github.com/peng2026-cloud/store-admin-L8/commit/8bf4019), [store-admin 5ca78e6](https://github.com/peng2026-cloud/store-admin-L8/commit/5ca78e6) |
-| 3 | order-service | Stamps each order with `orderDate` when the store receives it, so sales can be analysed by time. | [commit 2e02f31](https://github.com/peng2026-cloud/order-service-L8/commit/2e02f31) |
+| 2 | store-front, store-admin | Rebranded to Best Buy Demo Store and replaced the pet images with nine product drawings. | [store-front 29902da](https://github.com/peng2026-cloud/store-front-L8/commit/29902da), [store-admin 8bf4019](https://github.com/peng2026-cloud/store-admin-L8/commit/8bf4019), [store-admin 5ca78e6](https://github.com/peng2026-cloud/store-admin-L8/commit/5ca78e6) |
+| 3 | order-service | Stamps each order with `orderDate`. | [commit 2e02f31](https://github.com/peng2026-cloud/order-service-L8/commit/2e02f31) |
 | 4 | makeline-service | Keeps the `orderDate` field when it stores orders in Cosmos DB. | [commit 1d77918](https://github.com/peng2026-cloud/makeline-service-L8/commit/1d77918) |
-| 5 | virtual-customer | Reads the live catalog and orders one to three real products at catalog prices, instead of random product IDs and prices. | [commit d348a81](https://github.com/peng2026-cloud/virtual-customer-L8/commit/d348a81) |
-| 6 | All eight pipelines | Publish under the release tag from `DOCKER_IMAGE_NAME` (`final`) and allow the first build of a new tag, which has no cached image to pull. | for example [ai-service d99248a](https://github.com/peng2026-cloud/ai-service-L8/commit/d99248a), [virtual-worker dcccf68](https://github.com/peng2026-cloud/virtual-worker-L8/commit/dcccf68) |
-| 7 | Deployment Files | Removed the in-cluster MongoDB and RabbitMQ; order-service and makeline-service now use Service Bus and Cosmos DB through the ConfigMap and the Secret; virtual-customer and virtual-worker run at 600 orders per hour. | [Deployment Files](Deployment%20Files) |
-| 8 | New in this repository | Architecture diagram and demo screenshots, analytics export, Kusto queries and the Cosmos DB checks, and the pipeline settings script. | [docs](docs), [analytics](analytics), [scripts](scripts) |
+| 5 | virtual-customer | Orders real catalog products at catalog prices. | [commit d348a81](https://github.com/peng2026-cloud/virtual-customer-L8/commit/d348a81) |
+| 6 | All eight pipelines | Publish under the tag `final`. | for example [ai-service d99248a](https://github.com/peng2026-cloud/ai-service-L8/commit/d99248a), [virtual-worker dcccf68](https://github.com/peng2026-cloud/virtual-worker-L8/commit/dcccf68) |
+| 7 | Deployment Files | Removed the in-cluster MongoDB and RabbitMQ; order-service and makeline-service now use Service Bus and Cosmos DB through the ConfigMap and the Secret; virtual-customer and virtual-worker run at 600 orders per hour. | `Deployment Files/` |
+| 8 | New in this repository | Diagram, screenshots, analytics queries, pipeline settings script. | `docs/`, `analytics/`, `scripts/` |
 
 ## 9. Troubleshooting: orders that disappeared
 
@@ -292,15 +309,13 @@ What I tried:
 
 - The makeline-service log showed a `NotFound` error on every insert.
 - `az cosmosdb sql container list` returned no container, although I had run the create command.
-- I had run it in Git Bash, which rewrites arguments that start with `/` into Windows paths: the partition key `/storeId` became `C:/Program Files/Git/storeId`, and the create failed.
-- With `export MSYS_NO_PATHCONV=1` the container was created with `/storeId`, and new orders appeared in Cosmos DB and in the admin site.
+- Git Bash had rewritten the partition key `/storeId` into `C:/Program Files/Git/storeId`, so the create failed.
+- With `export MSYS_NO_PATHCONV=1` the container was created, and new orders appeared.
 
 What the results told me:
 
-- About ten orders placed during the failure never reached the database, although the queue was empty.
-- makeline-service accepts (removes) each message from the queue before it writes the order, so a failed write loses the order.
-- The fix is to settle each message only after the insert succeeds, and to let failed messages go back to the queue or to its dead-letter queue.
-- I have not changed this yet; it is the first change I would make before real customers use the store.
+- About ten orders were lost: makeline-service removes each message from the queue before it writes the order.
+- Fix (not coded yet): settle the message only after the insert succeeds; otherwise it returns to the queue or the dead-letter queue.
 
 ## 10. Generative AI disclosure
 
