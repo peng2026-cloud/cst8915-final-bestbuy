@@ -47,6 +47,7 @@ Azure services:
 - **[Open store-admin](http://168.62.223.95/)**
   - click **Orders**
   - check: the new order is the last row, total 1899.98
+  - do not click the order yet; go to the Service Bus queue tab
 
   ![store-admin Orders page with the new order](docs/demo/4-orders.png)
 - **Service Bus queue tab**
@@ -65,6 +66,7 @@ Azure services:
 
   - click **Execute Query**
   - check: `status` 0
+  - go back to the store-admin tab
 
   ![Cosmos DB query result with status 0](docs/demo/5-cosmos-pending.png)
 - **store-admin tab**
