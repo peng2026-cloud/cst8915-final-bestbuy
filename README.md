@@ -142,13 +142,9 @@ Configuration:
 
 Assumptions:
 
-- Region: Canada Central, where a Canadian store would run; the prototype runs in West US on the student subscription.
-- Prices: pay-as-you-go list prices in CAD before credits, read from the Azure Retail Prices API on 2026-12-05 (Microsoft, 2026b).
-- Hours: every resource runs 730 hours a month.
-- Service Bus: three operations per order: send, receive and settle.
-- Cosmos DB: about 1 KB per order, so 10,000 orders take about 10 MB, billed as 1 GB.
-- Load Balancer: 10 GB processed a month.
-- OpenAI API: not an Azure service, left out.
+- Region: Canada Central
+- Prices: CAD list prices before credits, 2026-12-05 (Microsoft, 2026b)
+- Usage: 730 hours a month; 3 Service Bus operations per order; 1 GB in Cosmos DB; 10 GB through the Load Balancer
 
 | # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) | Source |
 |---|---|---|---|---:|---|
