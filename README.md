@@ -19,6 +19,24 @@ Azure services:
 
 - YouTube: *link to be added*
 
+### 2.1 Order demo
+
+Before recording: virtual-customer and virtual-worker run at 0 replicas, and the Orders page of store-admin stays closed until row 4, because opening it takes the order from the queue.
+
+| # | Where | Action | What it shows | Diagram step |
+|---|---|---|---|---|
+| 1 | Terminal | `kubectl get pods` | The six services run on AKS. | |
+| 2 | [store-front](http://20.237.175.232/) | Add two products to the cart and check out. | The customer places an order. | 1 |
+| 3 | Azure portal: Service Bus `bestbuy-sb-pw`, queue `orders` | Refresh the overview. | Active messages = 1: the order waits in the queue. | 2 |
+| 4 | [store-admin](http://168.62.223.95/) | Open **Orders**, then refresh the queue in the portal. | The new order appears, and the queue is back to 0. | 3, 5 |
+| 5 | Azure portal: Cosmos DB `bestbuy-cosmos-pw`, Data Explorer, `orderdb` > `orders` | Run the query below. | The order is saved with `status` 0 (Pending). | 4 |
+| 6 | store-admin | Open the order and click **Complete Order**. | The employee fulfils the order. | 6 |
+| 7 | Cosmos DB Data Explorer | Run the query again. | The same order now has `status` 2 (Complete). | 7 |
+
+```sql
+SELECT TOP 1 c.orderId, c.status, c.orderDate, c.items FROM c ORDER BY c._ts DESC
+```
+
 ## 3. Architecture diagram
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
