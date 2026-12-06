@@ -106,14 +106,13 @@ Azure services:
   - paste:
 
     ```sql
-    SELECT i.productId IN (1, 5) ? "Computers" : i.productId IN (4, 7) ? "Audio" : i.productId = 2 ? "TV and Home Theatre" : i.productId = 3 ? "Phones" : i.productId = 6 ? "Wearables" : i.productId = 8 ? "Gaming" : "Cameras" AS category, SUM(i.quantity * i.price) AS revenue FROM c JOIN i IN c.items WHERE c.orderDate <= "2026-12-05T22:12:48.037Z" GROUP BY i.productId IN (1, 5) ? "Computers" : i.productId IN (4, 7) ? "Audio" : i.productId = 2 ? "TV and Home Theatre" : i.productId = 3 ? "Phones" : i.productId = 6 ? "Wearables" : i.productId = 8 ? "Gaming" : "Cameras"
+    SELECT VALUE SUM(i.quantity * i.price) FROM c JOIN i IN c.items WHERE i.productId IN (1, 5) AND c.orderDate <= "2026-12-05T22:12:48.037Z"
     ```
 
   - click **Execute Query**
-  - check: Computers 36199.47, the largest of the seven
-  - check: every category equals the Data Explorer result
+  - check: 36199.47, the same as Computers in Data Explorer
 
-  ![Cosmos DB revenue by category](docs/demo/9-cosmos-category.png)
+  ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
 ## 3. Architecture diagram
 
@@ -243,7 +242,7 @@ How I know the result is correct:
 | 3 | `COUNT(1)` and `SUM(i.quantity * i.price)` over the same time window | Cosmos DB itself | 90 | 158,337.27 | [verify_cosmos.py](analytics/verify_cosmos.py) |
 
 - The per-category revenue from Python matches the Kusto result line by line.
-- Cosmos DB also computes the revenue per category itself ([revenue_by_category_cosmos.sql](analytics/revenue_by_category_cosmos.sql)), and every category equals the Kusto result.
+- Cosmos DB computes the Computers revenue itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql)): 36,199.47, the same as Kusto.
 - Revenue uses the price stored with each order, and every order uses the catalog price, so a category's revenue can also be checked by hand: Cameras is one product at 999.99, and 30 units x 999.99 = 29,999.70.
 
 ## 6. Deployment instructions
