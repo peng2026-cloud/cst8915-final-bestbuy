@@ -17,7 +17,7 @@ Azure services:
 
 ## 2. Manager pitch
 
-- YouTube: *link to be added*
+- YouTube: https://www.youtube.com/watch?v=I9FNtFPURlU
 
 ### 2.1 Order demo
 
