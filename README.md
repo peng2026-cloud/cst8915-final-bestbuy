@@ -153,25 +153,25 @@ Assumptions:
 | # | Service | Tier and size | Calculation (CAD) | Monthly cost (CAD) | Source |
 |---|---|---|---|---:|---|
 | 1 | AKS control plane | Free tier, no uptime SLA | 730 h | 0.00 | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Free%20cluster%20management) |
-| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 | [meter](cost/prices_canadacentral.json) `E2s v3` |
-| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 | [meter](cost/prices_canadacentral.json) `D2s v3` |
-| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 | [meter](cost/prices_canadacentral.json) `P10 LRS Disk` |
-| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 | [meters](cost/prices_canadacentral.json) `Standard Included LB Rules and Outbound Rules`, `Standard Data Processed` |
-| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | [meter](cost/prices_canadacentral.json) `Standard IPv4 Static Public IP` |
-| 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [meter](cost/prices_canadacentral.json) `Basic Messaging Operations` |
-| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [meters](cost/prices_canadacentral.json) `100 RU/s`, `Data Stored` |
+| 2 | AKS nodes, masterpool | 1 x Standard_E2s_v3, Linux | 730 h x 0.209/h | 152.57 | [Microsoft, 2026b, meter “E2s v3”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 3 | AKS nodes, workerspool | 2 x Standard_D2s_v3, Linux | 2 x 730 h x 0.1589/h | 231.99 | [Microsoft, 2026b, meter “D2s v3”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 4 | Node OS disks | 3 x Premium SSD P10 (128 GiB) | 3 x 28.2177/month | 84.65 | [Microsoft, 2026b, meter “P10 LRS Disk”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 5 | Standard Load Balancer | up to 5 rules, 10 GB processed | 730 h x 0.0358/h + 10 GB x 0.0072 | 26.21 | [Microsoft, 2026b, meters “Standard Included LB Rules and Outbound Rules”, “Standard Data Processed”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | [Microsoft, 2026b, meter “Standard IPv4 Static Public IP”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [Microsoft, 2026b, meter “Basic Messaging Operations”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [Microsoft, 2026b, meters “100 RU/s”, “Data Stored”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 | 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
-| | **Total** | | | **548.38** | [cost/estimate.py](cost/estimate.py), [cost/estimate.md](cost/estimate.md) |
+| | **Total** | | | **548.38** | |
 
 - The nodes and their disks are 86% of the bill.
 - The order volume barely moves the bill: 10,000 orders a month is about 14 orders an hour.
 
 | # | Option | Calculation (CAD) | Change per month (CAD) | Source |
 |---|---|---|---:|---|
-| 1 | AKS Standard tier (uptime SLA) | 730 h x 0.1431/h | +104.46 | [meter](cost/prices_canadacentral.json) `Standard Uptime SLA` |
+| 1 | AKS Standard tier (uptime SLA) | 730 h x 0.1431/h | +104.46 | [Microsoft, 2026b, meter “Standard Uptime SLA”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 | 2 | Cosmos DB free tier discount (first 1000 RU/s and 25 GB) | applies to one account per subscription | -37.19 | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-| 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | [meters](cost/prices_canadacentral.json) `E2s v3`, `P10 LRS Disk` |
-| 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | [meters](cost/prices_canadacentral.json) `E2a v4/E2as v4`, `Standard Engine Cluster Markup` |
+| 3 | Drop the E2s_v3 masterpool node and its disk (two D2s_v3 nodes remain) | -(730 h x 0.209/h + 28.2177) | -180.79 | [Microsoft, 2026b, meters “E2s v3”, “P10 LRS Disk”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
+| 4 | Azure Data Explorer Dev(No SLA) cluster, Standard_E2a_v4 | 730 h x (0.1975 VM + 2 vCores x 0.1575 markup) | +374.12 | [Microsoft, 2026b, meters “E2a v4/E2as v4”, “Standard Engine Cluster Markup”](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) |
 
 Recommendation for a pilot:
 
