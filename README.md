@@ -113,30 +113,12 @@ Configuration:
 
 ### 4.1 Azure service choices
 
-- **AKS**
-  - Choice: Free tier, 1 x E2s_v3 + 2 x D2s_v3
-  - Why:
-    - free cluster management fits a prototype
-    - Standard adds an SLA for 104.46 CAD a month before real customers use the store
-  - Source: [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning)
-- **Service Bus**
-  - Choice: Basic, one queue
-  - Why:
-    - one queue is enough and Basic supports queues only
-    - Standard adds topics and duplicate detection
-  - Source: [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only)
-- **Cosmos DB**
-  - Choice: 400 RU/s provisioned, free tier on
-  - Why:
-    - the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month
-    - serverless has no free tier
-  - Source: [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB)
-- **Data Explorer**
-  - Choice: free cluster
-  - Why:
-    - free for one year with 100 GB of storage
-    - it has no SLA, and a paid cluster costs 374.12 CAD a month
-  - Source: [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use)
+| # | Service | Choice | Why | Trade-off | Source |
+|---|---|---|---|---|---|
+| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | Free cluster management fits a prototype | Standard adds an SLA for 104.46 CAD a month before real customers use the store | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
+| 2 | Service Bus | Basic, one queue | One queue is enough and Basic supports queues only | Standard adds topics and duplicate detection | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
+| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | The free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month | Serverless has no free tier | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
+| 4 | Data Explorer | Free cluster | Free for one year with 100 GB of storage | It has no SLA, and a paid cluster costs 374.12 CAD a month | [Microsoft, 2026e, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
