@@ -81,6 +81,37 @@ Azure services:
 
   ![Cosmos DB query result with status 2](docs/demo/7-cosmos-complete.png)
 
+### 2.2 Analytics demo
+
+- **[Open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)**
+  - click in the query editor
+  - press **Ctrl+A**
+  - paste:
+
+    ```kusto
+    OrderLines | summarize Orders = dcount(OrderId), Units = sum(Quantity), Revenue = round(sum(Quantity * UnitPrice), 2) by Category | order by Revenue desc
+    ```
+
+  - click **Run**
+  - check: Computers is the first row, 36,199.47
+  - check: Audio has the most units, 63
+
+  ![Data Explorer revenue by category](docs/demo/8-revenue.png)
+  - click in the query editor
+  - press **Ctrl+A**
+  - paste:
+
+    ```kusto
+    OrderLines | summarize Orders = dcount(OrderId), Lines = count(), Revenue = round(sum(Quantity * UnitPrice), 2)
+    ```
+
+  - click **Run**
+  - check: Orders 90, Revenue 158,337.27
+
+  ![Data Explorer totals](docs/demo/9-totals.png)
+- **[Open section 5](#5-business-analytics)**
+  - check: Kusto, Python and Cosmos DB all give 90 orders and 158,337.27
+
 ## 3. Architecture diagram
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
