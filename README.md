@@ -233,21 +233,16 @@ Manager Question: which product category brings in the most revenue?
 
 | # | Component | Role | Source code | Docker Hub image | Successful GitHub Actions run |
 |---|---|---|---|---|---|
-| 1 | store-front | Customer web store (Vue) | [store-front-L8](https://github.com/peng2026-cloud/store-front-L8) | [zhizunbao2019/store-front:final](https://hub.docker.com/r/zhizunbao2019/store-front/tags) | [run 47574205239](https://github.com/peng2026-cloud/store-front-L8/actions/runs/47574205239) |
-| 2 | store-admin | Employee admin site (Vue) | [store-admin-L8](https://github.com/peng2026-cloud/store-admin-L8) | [zhizunbao2019/store-admin:final](https://hub.docker.com/r/zhizunbao2019/store-admin/tags) | [run 47577127646](https://github.com/peng2026-cloud/store-admin-L8/actions/runs/47577127646) |
-| 3 | order-service | Takes orders, sends them to Service Bus (Node.js) | [order-service-L8](https://github.com/peng2026-cloud/order-service-L8) | [zhizunbao2019/order-service:final](https://hub.docker.com/r/zhizunbao2019/order-service/tags) | [run 47573973489](https://github.com/peng2026-cloud/order-service-L8/actions/runs/47573973489) |
-| 4 | product-service | Product catalog (Rust) | [product-service-L8](https://github.com/peng2026-cloud/product-service-L8) | [zhizunbao2019/product-service:final](https://hub.docker.com/r/zhizunbao2019/product-service/tags) | [run 47573897521](https://github.com/peng2026-cloud/product-service-L8/actions/runs/47573897521) |
-| 5 | makeline-service | Receives orders, stores and updates them in Cosmos DB (Go) | [makeline-service-L8](https://github.com/peng2026-cloud/makeline-service-L8) | [zhizunbao2019/makeline-service:final](https://hub.docker.com/r/zhizunbao2019/makeline-service/tags) | [run 47573907690](https://github.com/peng2026-cloud/makeline-service-L8/actions/runs/47573907690) |
-| 6 | ai-service | Product descriptions for the admin site (Python) | [ai-service-L8](https://github.com/peng2026-cloud/ai-service-L8) | [zhizunbao2019/ai-service:final](https://hub.docker.com/r/zhizunbao2019/ai-service/tags) | [run 47573913544](https://github.com/peng2026-cloud/ai-service-L8/actions/runs/47573913544) |
-| 7 | virtual-customer | Places simulated orders at catalog prices (Rust) | [virtual-customer-L8](https://github.com/peng2026-cloud/virtual-customer-L8) | [zhizunbao2019/virtual-customer:final](https://hub.docker.com/r/zhizunbao2019/virtual-customer/tags) | [run 47573906012](https://github.com/peng2026-cloud/virtual-customer-L8/actions/runs/47573906012) |
-| 8 | virtual-worker | Completes simulated orders (Rust) | [virtual-worker-L8](https://github.com/peng2026-cloud/virtual-worker-L8) | [zhizunbao2019/virtual-worker:final](https://hub.docker.com/r/zhizunbao2019/virtual-worker/tags) | [run 47573921556](https://github.com/peng2026-cloud/virtual-worker-L8/actions/runs/47573921556) |
+| 1 | store-front | Customer web store (Vue) | [store-front-L8](https://github.com/peng2026-cloud/store-front-L8) | [store-front:final](https://hub.docker.com/r/zhizunbao2019/store-front/tags) | [run](https://github.com/peng2026-cloud/store-front-L8/actions/runs/47574205239) |
+| 2 | store-admin | Employee admin site (Vue) | [store-admin-L8](https://github.com/peng2026-cloud/store-admin-L8) | [store-admin:final](https://hub.docker.com/r/zhizunbao2019/store-admin/tags) | [run](https://github.com/peng2026-cloud/store-admin-L8/actions/runs/47577127646) |
+| 3 | order-service | Takes orders, sends them to Service Bus (Node.js) | [order-service-L8](https://github.com/peng2026-cloud/order-service-L8) | [order-service:final](https://hub.docker.com/r/zhizunbao2019/order-service/tags) | [run](https://github.com/peng2026-cloud/order-service-L8/actions/runs/47573973489) |
+| 4 | product-service | Product catalog (Rust) | [product-service-L8](https://github.com/peng2026-cloud/product-service-L8) | [product-service:final](https://hub.docker.com/r/zhizunbao2019/product-service/tags) | [run](https://github.com/peng2026-cloud/product-service-L8/actions/runs/47573897521) |
+| 5 | makeline-service | Receives orders, stores and updates them in Cosmos DB (Go) | [makeline-service-L8](https://github.com/peng2026-cloud/makeline-service-L8) | [makeline-service:final](https://hub.docker.com/r/zhizunbao2019/makeline-service/tags) | [run](https://github.com/peng2026-cloud/makeline-service-L8/actions/runs/47573907690) |
+| 6 | ai-service | Product descriptions for the admin site (Python) | [ai-service-L8](https://github.com/peng2026-cloud/ai-service-L8) | [ai-service:final](https://hub.docker.com/r/zhizunbao2019/ai-service/tags) | [run](https://github.com/peng2026-cloud/ai-service-L8/actions/runs/47573913544) |
+| 7 | virtual-customer | Places simulated orders at catalog prices (Rust) | [virtual-customer-L8](https://github.com/peng2026-cloud/virtual-customer-L8) | [virtual-customer:final](https://hub.docker.com/r/zhizunbao2019/virtual-customer/tags) | [run](https://github.com/peng2026-cloud/virtual-customer-L8/actions/runs/47573906012) |
+| 8 | virtual-worker | Completes simulated orders (Rust) | [virtual-worker-L8](https://github.com/peng2026-cloud/virtual-worker-L8) | [virtual-worker:final](https://hub.docker.com/r/zhizunbao2019/virtual-worker/tags) | [run](https://github.com/peng2026-cloud/virtual-worker-L8/actions/runs/47573921556) |
 
-Each pipeline (`.github/workflows/ci_cd.yaml`) has four jobs:
-
-- Build the image.
-- Test it.
-- Release it to Docker Hub under the tag `final`.
-- Deploy it with `kubectl set image` and a rollout restart.
+Each pipeline (`.github/workflows/ci_cd.yaml`) has four jobs: build, test, release to Docker Hub, and deploy with `kubectl set image`.
 
 ## 8. Starter code reused and what I built or changed
 
@@ -262,15 +257,14 @@ Each pipeline (`.github/workflows/ci_cd.yaml`) has four jobs:
 | 4 | makeline-service | Keeps the `orderDate` field when it stores orders in Cosmos DB. | [commit 1d77918](https://github.com/peng2026-cloud/makeline-service-L8/commit/1d77918) |
 | 5 | virtual-customer | Orders real catalog products at catalog prices. | [commit d348a81](https://github.com/peng2026-cloud/virtual-customer-L8/commit/d348a81) |
 | 6 | All eight pipelines | Publish under the tag `final`. | for example [ai-service d99248a](https://github.com/peng2026-cloud/ai-service-L8/commit/d99248a), [virtual-worker dcccf68](https://github.com/peng2026-cloud/virtual-worker-L8/commit/dcccf68) |
-| 7 | Deployment Files | Removed the in-cluster MongoDB and RabbitMQ; order-service and makeline-service now use Service Bus and Cosmos DB through the ConfigMap and the Secret; virtual-customer and virtual-worker run at 600 orders per hour. | `Deployment Files/` |
-| 8 | New in this repository | Diagram, screenshots, analytics queries, pipeline settings script. | `docs/`, `analytics/`, `scripts/` |
+| 7 | Deployment Files | Replaced the in-cluster RabbitMQ and MongoDB with Service Bus and Cosmos DB through the ConfigMap and the Secret. | `Deployment Files/` |
+| 8 | New in this repository | Diagram, screenshots, analytics export, pipeline settings script. | `docs/`, `analytics/`, `scripts/` |
 
 ## 9. Troubleshooting: orders that disappeared
 
 Challenge:
 
-- After the first deployment, the store accepted orders and the Service Bus queue emptied.
-- But the Cosmos DB container stayed empty, and the admin site showed no orders.
+- After the first deployment, orders left the Service Bus queue but never reached Cosmos DB or the admin site.
 
 What I tried:
 
@@ -292,7 +286,7 @@ GenAI declaration: As permitted for projects in this course, Claude (Anthropic) 
 - run the az and kubectl commands;
 - write and change the component code listed in section 8;
 - draw the architecture diagram;
-- write the cost and analytics scripts;
+- write the analytics export script;
 - draft this README.
 
 The following were done by the student:
