@@ -210,7 +210,7 @@ Assumptions:
    az cosmosdb sql container create -g BestBuyRG -a bestbuy-cosmos-pw -d orderdb -n orders -p /storeId --throughput 400
    ```
 
-4. Copy `secrets.example.yaml` to `secrets.yaml`, fill in the three keys, and deploy:
+4. Copy `secrets.example.yaml` to `secrets.yaml`, fill in the keys, and deploy:
 
    ```bash
    kubectl apply -f "Deployment Files/config-map.yaml"
@@ -313,7 +313,7 @@ What the results told me:
 
 ## 10. Generative AI disclosure
 
-GenAI declaration: As permitted for projects in this course, Claude (Anthropic) was used to:
+GenAI declaration: As permitted for projects in this course, Claude (Anthropic, 2026) was used to:
 
 - explain the steps;
 - run the az and kubectl commands;
@@ -331,6 +331,8 @@ The following were done by the student:
 - the pitch video.
 
 ## References
+
+Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
 
 Microsoft. (2026a). *Azure Retail Prices overview*. Microsoft Learn. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
 
