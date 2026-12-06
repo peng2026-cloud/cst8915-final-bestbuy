@@ -172,11 +172,10 @@ Assumptions:
 ## 5. Business analytics
 
 - Question: which product category brings in the most revenue?
-- Data: the orders in Cosmos DB, loaded into the Data Explorer table `OrderLines` ([export_orders.py](analytics/export_orders.py), [ingest_order_lines.kql](analytics/ingest_order_lines.kql))
-- Answer: Computers, 36,199.47 CAD ([revenue_by_category.kql](analytics/revenue_by_category.kql))
+- Answer: Computers, 36,199.47 CAD
 
   ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- Proof: Cosmos DB computes the same 36,199.47 itself ([computers_revenue_cosmos.sql](analytics/computers_revenue_cosmos.sql))
+- Proof: Cosmos DB computes the same 36,199.47 itself
 
   ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
