@@ -114,19 +114,6 @@ Azure services:
 
   ![Cosmos DB revenue of Computers](docs/demo/9-cosmos-computers.png)
 
-### 2.3 Design and cost
-
-- **[Open 4.1](#41-azure-service-choices)**
-  - check row 1: AKS Free tier; Standard tier adds an uptime SLA for 104.46 CAD a month
-  - check row 2: Service Bus Basic, one queue; Standard once a second subscriber is added
-  - check row 3: Cosmos DB provisioned with free tier; serverless has no free tier
-  - check row 4: Data Explorer free cluster; a paid cluster costs 374.12 CAD a month
-- **[Open 4.2](#42-monthly-cost-at-10000-orders-per-month)**
-  - check: Canada Central, 10,000 orders a month
-  - check: total 548.38 CAD a month
-  - check: nodes and disks are 86% of the bill
-  - check: pilot with options 1, 2 and 3: 434.86 CAD a month
-
 ## 3. Architecture diagram
 
 ![Architecture of the Best Buy store on Azure](docs/architecture.png)
