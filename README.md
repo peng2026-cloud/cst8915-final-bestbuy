@@ -83,7 +83,8 @@ Azure services:
 
 ### 2.2 Analytics demo
 
-- **Question 1: which product category brings in the most revenue?**
+- **Manager question: which product category brings in the most revenue?**
+- **Answer**
   - [open Data Explorer](https://dataexplorer.azure.com/clusters/kvc-5x6rjmpw06400ssk0z.southcentralus/databases/BestBuySales)
   - click in the query editor
   - press **Ctrl+A**
@@ -98,7 +99,7 @@ Azure services:
   - check: Audio has the most units, 63
 
   ![Data Explorer revenue by category](docs/demo/8-revenue.png)
-- **Question 2: are all the orders in Data Explorer?**
+- **Proof**
   - click in the query editor
   - press **Ctrl+A**
   - paste:
@@ -113,8 +114,7 @@ Azure services:
   ![Data Explorer totals](docs/demo/9-totals.png)
   - [open section 5](#5-business-analytics)
   - check: Cosmos DB also gives 90 orders and 158,337.27
-- **Question 3: is each category right?**
-  - in section 5, check: Python gives the same revenue for every category
+  - check: Python gives the same revenue for every category
   - check: Cameras is one product at 999.99, and 30 x 999.99 = 29,999.70
 
 ## 3. Architecture diagram
