@@ -113,12 +113,12 @@ Configuration:
 
 ### 4.1 Azure service choices
 
-| # | Service | Alternative considered | Choice | Why | Source |
-|---|---|---|---|---|---|
-| 1 | AKS | none: the handout requires AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
-| 2 | Service Bus | Azure Storage queues | Basic, one queue | <ul><li>the starter code already supports Service Bus over AMQP, and failed orders can go to a dead-letter queue (section 9)</li><li>one queue is enough and Basic supports queues only</li><li>Standard adds topics and duplicate detection</li></ul> | [Microsoft, 2026h, “Dead-lettering” section, para. 1](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview#:~:text=called%20a%20dead%2Dletter%20queue); [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
-| 3 | Cosmos DB | Azure SQL Database | 400 RU/s provisioned, free tier on | <ul><li>an order is one JSON document with a nested items list, so it needs no second table</li><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month</li><li>serverless has no free tier</li></ul> | [Microsoft, 2026e, “Document data stores” section, para. 1](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=semi%2Dstructured%20documents%2C%20often%20in%20JSON%20format); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-| 4 | Data Explorer | Azure Synapse Analytics | Free cluster | <ul><li>it queries the raw order lines without a curated star schema; Synapse is built for enterprise data warehouses</li><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575))</li></ul> | [Microsoft, 2026g, “When should you use Azure Data Explorer?” section, list item 3](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema); [Microsoft, 2026i, para. 1](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=enterprise%20analytics%20service); [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| # | Service | Choice | Why | Source |
+|---|---|---|---|---|
+| 1 | AKS | Free tier, 1 x E2s_v3 + 2 x D2s_v3 | <ul><li>free cluster management fits a prototype</li><li>Standard adds an SLA for 104.46 CAD a month (730 h x 0.1431/h) before real customers use the store</li><li>alternative considered: none, the handout requires AKS</li></ul> | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
+| 2 | Service Bus | Basic, one queue | <ul><li>the starter code already supports Service Bus over AMQP, and failed orders can go to a dead-letter queue (section 9)</li><li>one queue is enough and Basic supports queues only</li><li>Standard adds topics and duplicate detection</li><li>alternative considered: Azure Storage queues</li></ul> | [Microsoft, 2026h, “Dead-lettering” section, para. 1](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview#:~:text=called%20a%20dead%2Dletter%20queue); [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
+| 3 | Cosmos DB | 400 RU/s provisioned, free tier on | <ul><li>an order is one JSON document with a nested items list, so it needs no second table</li><li>the free tier covers 1000 RU/s and 25 GB, so it costs 0 instead of 37.19 CAD a month</li><li>serverless has no free tier</li><li>alternative considered: Azure SQL Database</li></ul> | [Microsoft, 2026e, “Document data stores” section, para. 1](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#:~:text=semi%2Dstructured%20documents%2C%20often%20in%20JSON%20format); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
+| 4 | Data Explorer | Free cluster | <ul><li>it queries the raw order lines without a curated star schema; Synapse is built for enterprise data warehouses</li><li>free for one year with 100 GB of storage</li><li>it has no SLA, and a paid Dev cluster (Standard_E2a_v4) costs 374.12 CAD a month (730 h x (0.1975 + 2 x 0.1575))</li><li>alternative considered: Azure Synapse Analytics</li></ul> | [Microsoft, 2026g, “When should you use Azure Data Explorer?” section, list item 3](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview#:~:text=fully%20curated%20star%20schema); [Microsoft, 2026i, para. 1](https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is#:~:text=enterprise%20analytics%20service); [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
@@ -248,6 +248,31 @@ Assumptions:
 | 8 | virtual-worker | Completes simulated orders (Rust) | [virtual-worker-L8](https://github.com/peng2026-cloud/virtual-worker-L8) | [virtual-worker:final](https://hub.docker.com/r/zhizunbao2019/virtual-worker/tags) | [run](https://github.com/peng2026-cloud/virtual-worker-L8/actions/runs/47573921556) |
 
 Each pipeline (`.github/workflows/ci_cd.yaml`) has four jobs: build, test, release to Docker Hub, and deploy with `kubectl set image`.
+
+### 7.1 Pipeline demo
+
+- **[Open TopNav.vue in store-front-L8](https://github.com/peng2026-cloud/store-front-L8/edit/main/src/components/TopNav.vue)**
+  - change line 5 from `Best Buy Demo Store` to `Best Buy Demo Store v2`
+  - click **Commit changes...**
+  - click **Commit changes**
+- **[Open the store-front Actions](https://github.com/peng2026-cloud/store-front-L8/actions)**
+  - click the new run at the top
+  - check: Build, Test, Release and Deploy turn green one after another (about one minute)
+  - click **Deploy**, then **Verify Deployment**
+  - check: `deployment "store-front" successfully rolled out`
+- **[Open the Docker Hub tags](https://hub.docker.com/r/zhizunbao2019/store-front/tags)**
+  - check: `final` was pushed a minute ago
+- **Terminal**
+  - run:
+
+    ```powershell
+    kubectl get pods -l app=store-front
+    ```
+
+  - check: the store-front pod is only seconds old
+- **[Open store-front](http://20.237.175.232/)**
+  - press **Ctrl+F5**
+  - check: the navigation bar shows **Best Buy Demo Store v2**
 
 ## 8. Starter code reused and what I built or changed
 
