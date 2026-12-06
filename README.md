@@ -113,37 +113,12 @@ Configuration:
 
 ### 4.1 Azure service choices
 
-| **AKS** | |
-|---|---|
-| Choice | Free tier, 1 x E2s_v3 + 2 x D2s_v3 |
-| Price | 511.19 CAD a month |
-| Why | free cluster management, meant for testing |
-| Trade-off | Standard adds an SLA for 104.46 CAD a month |
-| Source | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning) |
-
-| **Service Bus** | |
-|---|---|
-| Choice | Basic, one queue |
-| Price | < 0.01 CAD a month |
-| Why | Basic supports queues only, and one queue is enough |
-| Trade-off | Standard adds topics and duplicate detection |
-| Source | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only) |
-
-| **Cosmos DB** | |
-|---|---|
-| Choice | 400 RU/s provisioned, free tier on |
-| Price | 37.19 CAD a month, 0 with the free tier |
-| Why | the free tier covers 1000 RU/s and 25 GB |
-| Trade-off | serverless has no free tier |
-| Source | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB) |
-
-| **Data Explorer** | |
-|---|---|
-| Choice | free cluster |
-| Price | 0 CAD |
-| Why | free for one year, 100 GB of storage |
-| Trade-off | no SLA; a paid cluster costs 374.12 CAD a month |
-| Source | [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| # | Requirement | Technology | Why | Trade-off considered | Sizing | Source |
+|---|---|---|---|---|---|---|
+| 1 | Run the containers | AKS, Free tier, 1 x Standard_E2s_v3 + 2 x Standard_D2s_v3 | The Free tier charges nothing for cluster management and is meant for "development and test environments, learning, evaluation, and non-production workloads", which is what a prototype is. | The Standard tier adds a financially backed uptime SLA for 104.46 CAD per month; Best Buy should switch to it before real customers use the store. | 8 deployments, one replica each | [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Development%20and%20test%20environments%2C%20learning); [Microsoft, 2026d, “AKS pricing tiers comparison” section, table](https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers#:~:text=Production%20workloads%20requiring%20uptime%20SLA%20coverage) |
+| 2 | Hand orders to fulfilment asynchronously | Azure Service Bus, Basic tier, queue `orders` | The store needs one queue and nothing else, and Basic "supports queues only". | Standard "adds topics and subscriptions, sessions, transactions, and duplicate detection". Duplicate detection would protect against a resent order; it becomes worth paying for when a second subscriber (for example email receipts) is added. | 30,000 operations per month | [Microsoft, 2026c, “Choosing a tier” section, para. 2](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Supports%20queues%20only); [Microsoft, 2026c, “Choosing a tier” section, para. 3](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging#:~:text=Adds%20topics%20and%20subscriptions) |
+| 3 | Keep orders and their status | Azure Cosmos DB for NoSQL, 400 RU/s provisioned on the container, free tier on | With free tier on, "you get the first 1000 RU/s and 25 GB of storage in the account for free", so the prototype database costs nothing. | Serverless suits "intermittent or unpredictable traffic", which fits a store with about 14 orders an hour, but "free tier is currently not available for serverless accounts". Provisioned also gives the store "predictable performance" during sales peaks. | 400 RU/s, 1 GB | [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, para. 1](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=you%20get%20the%20first%201000%20RU%2Fs%20and%2025%20GB); [Microsoft, 2026a, “Azure Cosmos DB lifetime free tier” section, note](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier#:~:text=Free%20tier%20is%20currently%20not%20available%20for%20serverless%20accounts); [Microsoft, 2026e, “Detailed comparison” section, table](https://learn.microsoft.com/en-us/azure/cosmos-db/throughput-serverless#:~:text=Workloads%20with%20intermittent%20or%20unpredictable%20traffic) |
+| 4 | Answer the manager's question | Azure Data Explorer, free cluster | The free cluster needs no subscription, and Microsoft grants its use "at no charge for commercial or non-commercial use for a period of one year". Its storage of about 100 GB is far more than the store needs: the 182 order lines take about 16 KB. | Free clusters "are excluded from all service level agreements". A paid Dev(No SLA) cluster costs 374.12 CAD per month; that money is better spent once Best Buy needs the data in its own subscription. | 182 rows today | [Microsoft, 2026g, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use); [Microsoft, 2026g, “Specifications” section, table](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=Storage%20%28uncompressed%29); [Microsoft, 2026g, “Disclaimer” section, para. 2](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=are%20excluded%20from%20all%20service%20level%20agreements) |
 
 ### 4.2 Monthly cost at 10,000 orders per month
 
@@ -170,7 +145,7 @@ Assumptions:
 | 6 | Public IP addresses | 3 x Standard static (store-front, store-admin, outbound) | 3 x 730 h x 0.0072/h | 15.77 | [meter](cost/prices_canadacentral.json) `Standard IPv4 Static Public IP` |
 | 7 | Azure Service Bus | Basic tier, queue orders | 10,000 orders x 3 operations = 0.03 M x 0.0716/M | < 0.01 | [meter](cost/prices_canadacentral.json) `Basic Messaging Operations` |
 | 8 | Azure Cosmos DB for NoSQL | 400 RU/s provisioned, 1 GB stored | 4 x 730 h x 0.0126/h + 1 GB x 0.3937 | 37.19 | [meters](cost/prices_canadacentral.json) `100 RU/s`, `Data Stored` |
-| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026f, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
+| 9 | Azure Data Explorer | free cluster (100 GB, no SLA) | free offer | 0.00 | [Microsoft, 2026g, “What is a free Azure Data Explorer cluster?” section, para. 3](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free#:~:text=at%20no%20charge%20for%20commercial%20or%20non%2Dcommercial%20use) |
 | | **Total** | | | **548.38** | [cost/estimate.py](cost/estimate.py), [cost/estimate.md](cost/estimate.md) |
 
 - The nodes and their disks are 86% of the bill.
@@ -198,7 +173,7 @@ Question:
 Data:
 
 - [export_orders.py](analytics/export_orders.py) reads the orders from Cosmos DB and writes one row per product with its category.
-- [ingest_order_lines.kql](analytics/ingest_order_lines.kql) loads the rows into the Data Explorer table `OrderLines` with `.set-or-replace`, where the "data replaces the data in the table" ([Microsoft, 2026e, “Ingest from query” section, table](https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer#:~:text=Data%20replaces%20the%20data%20in%20the%20table)).
+- [ingest_order_lines.kql](analytics/ingest_order_lines.kql) loads the rows into the Data Explorer table `OrderLines` with `.set-or-replace`, where the "data replaces the data in the table" ([Microsoft, 2026f, “Ingest from query” section, table](https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer#:~:text=Data%20replaces%20the%20data%20in%20the%20table)).
 
 Answer ([revenue_by_category.kql](analytics/revenue_by_category.kql)), for the orders up to 2026-12-05 22:12:48 UTC:
 
@@ -365,6 +340,8 @@ Microsoft. (2026c). *Azure Service Bus premium messaging tier*. Microsoft Learn.
 
 Microsoft. (2026d). *Cluster management pricing tiers for Azure Kubernetes Service (AKS)*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers
 
-Microsoft. (2026e). *Ingest from query (.set, .append, .set-or-append, .set-or-replace)*. Microsoft Learn. https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer
+Microsoft. (2026e). *How to choose between provisioned throughput and serverless*. Microsoft Learn. https://learn.microsoft.com/en-us/azure/cosmos-db/throughput-serverless
 
-Microsoft. (2026f). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
+Microsoft. (2026f). *Ingest from query (.set, .append, .set-or-append, .set-or-replace)*. Microsoft Learn. https://learn.microsoft.com/en-us/kusto/management/data-ingestion/ingest-from-query?view=azure-data-explorer
+
+Microsoft. (2026g). *What is a free Azure Data Explorer cluster?* Microsoft Learn. https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free
